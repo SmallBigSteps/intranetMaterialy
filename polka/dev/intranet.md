@@ -1,8 +1,8 @@
 <!--
-opis: Opis repozytorium produktu Intranet (SmallBigSteps/intranet): stos, struktura, dostęp z lab, decyzje
+opis: Opis repozytorium produktu Intranet (SmallBigSteps/intranet): stos, struktura, dostęp (PR z portalu od 01.12.2026), decyzje
 rodzaj: wiki
-rozmowa: Intranet — ustalenia projektu
-zmiana: 18.11.2026, Intranet — ustalenia projektu
+rozmowa: zad036MakeTestBezPlikow
+zmiana: 01.12.2026, zad036MakeTestBezPlikow
 status: roboczy
 slowa: repozytorium, intranet, powłoka, lokator, wdrożenie, Django, React, marka, makieta, dostęp
 -->
@@ -17,8 +17,9 @@ To repozytorium **produktu**, wspólnego z wdrożeniem FEBO. Nie jest to repozyt
 |---|---|
 | Adres | `git@github.com:SmallBigSteps/intranet.git` |
 | Właściciel prac | projekt intranet2.0 (portal FEBO), PM Paweł Mazek |
-| Dostęp Canexpol | tylko odczyt, tylko z maszyny `lab`: klucz `intranet_ro`, host w konfiguracji SSH `github-intranet` |
-| Z serwera portalu | brak dostępu (żaden klucz portalu nie ma prawa do tego repozytorium) |
+| Dostęp Canexpol | od 01.12.2026 zmiany przez PR (decyzja PM, ZAD-036): gałąź `canexpol/zad-xxx-opis` wysyła portal, PR zakłada, akceptuje i scala Paweł Mazek; zasady w `_INSTRUKCJA-PROJEKTU.md` |
+| Z serwera portalu | kopia główna `projects/intranet/kod` (gałąź `main`), prawo wysyłania gałęzi |
+| Z maszyny `lab` | tylko odczyt: klucz `intranet_ro`, host w konfiguracji SSH `github-intranet` |
 | Kopia do czytania | na `lab`, katalog `~/zwiad/intranet` (aktualizacja: `git pull` w tym katalogu) |
 
 ## Czym jest

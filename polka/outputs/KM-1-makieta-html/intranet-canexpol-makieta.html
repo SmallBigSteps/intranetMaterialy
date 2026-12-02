@@ -1,20 +1,20 @@
 <!--
-opis: Klikalna makieta HTML Intranetu Canexpol (jeden plik) ze scenariuszem testowym w panelu z prawej: 19 kroków od logowania z drugim składnikiem przez pulpit i zadania do Struktury i kontaktów zakładu w Mińsku oraz katalogu aplikacji; liczniki na żywo, notatki do pobrania w .md.
+opis: Klikalna makieta HTML Intranetu Canexpol (jeden plik) ze scenariuszem testowym w panelu z prawej: 22 kroki od logowania z drugim składnikiem przez pulpit i zadania do Struktury i kontaktów zakładu w Mińsku oraz katalogu aplikacji; liczniki na żywo, notatki do pobrania w .md.
 rodzaj: wynik
 zadanie: ZAD-007
 kamien: KM-1 Makieta HTML
 rozmowa: km1MakietaHtml
-zmiana: 24.11.2026, km1MakietaHtml
+zmiana: 24.11.2026, km1MakietaHtml; 02.12.2026, zad019KafelKj20 (ZAD-019: kafel KJ 2.0 Domi z PPWR w środku); 02.12.2026, zad021RozdzielenieNazwAplikacjiKj (ZAD-021: kafel przemianowany na Kontrola Jakości, dodane Ewidencje i KJPG)
 status: do akceptacji
 -->
 <!DOCTYPE html>
 <!--
-opis: Klikalna makieta HTML Intranetu Canexpol w jednym pliku ze scenariuszem testowym (19 kroków, panel z prawej, notatki do pobrania): logowanie z drugim składnikiem, pulpit z licznikami, zadania z decyzją człowieka, Struktura i kontakty dla zakładu w Mińsku, katalog aplikacji z Zamówieniami Surowców i PPWR jako wkrótce. Dane przykładowe.
+opis: Klikalna makieta HTML Intranetu Canexpol w jednym pliku ze scenariuszem testowym (22 kroki, panel z prawej, notatki do pobrania): logowanie z drugim składnikiem, pulpit z licznikami, zadania z decyzją człowieka, Struktura i kontakty dla zakładu w Mińsku, katalog aplikacji (Struktura i kontakty, KJPG, Zamówienia Surowców, Kontrola Jakości z PPWR w środku, Ewidencje). Dane przykładowe.
 rodzaj: wynik
 zadanie: ZAD-007
 etap: KM-1
 rozmowa: km1MakietaHtml
-zmiana: 24.11.2026, km1MakietaHtml (Paweł Mazek): dopisany scenariusz testowy i liczniki na żywo
+zmiana: 24.11.2026, km1MakietaHtml (Paweł Mazek): dopisany scenariusz testowy i liczniki na żywo; 02.12.2026, zad019KafelKj20 (Paweł Mazek), ZAD-019: kafel PPWR — opakowania zastąpiony kaflem KJ 2.0 Domi z PPWR w środku; 02.12.2026, zad021RozdzielenieNazwAplikacjiKj (Paweł Mazek), ZAD-021: KJ 2.0 Domi przemianowane na Kontrola Jakości, dodane kafle Ewidencje (Kamil Lesinski) i KJPG (działa, osobne logowanie)
 status: do akceptacji
 slowa: makieta, HTML, powłoka, logowanie, pulpit, zadania, struktura, kontakty, aplikacje, marka Canexpol, scenariusz testowy
 -->
@@ -351,7 +351,9 @@ body.scen-open .toast{right:424px}
     <div class="sidebar__section">Aplikacje</div>
     <a class="nav" data-go="struktura"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12M5 16.5V12h14v4.5"/></svg>Struktura i kontakty</a>
     <a class="nav off" onclick="openApp('zs')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5-10V3"/></svg>Zamówienia Surowców <span class="soon">wkrótce</span></a>
-    <a class="nav off" onclick="openApp('ppwr')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>PPWR <span class="soon">wkrótce</span></a>
+    <a class="nav off" onclick="openApp('kjd')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Kontrola Jakości <span class="soon">wkrótce</span></a>
+    <a class="nav off" onclick="openApp('ew')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h6"/></svg>Ewidencje <span class="soon">wkrótce</span></a>
+    <a class="nav" onclick="openApp('kjpg')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>KJPG</a>
     <a class="nav" data-go="aplikacje"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Wszystkie aplikacje</a>
     <div class="sidebar__section">Konto</div>
     <a class="nav" onclick="openPersonById('p-szymanska')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Mój profil</a>
@@ -557,13 +559,20 @@ const APPS = [
    desc:'Aktualny obraz organizacji zakładu: kto, na jakim stanowisku, w którym dziale, komu podlega i jak się skontaktować.', owner:'Dorota Kalinowska (Kadry)'},
   {id:'zs', name:'Zamówienia Surowców', status:'W przygotowaniu', st:'warn', acc:'Wejście po uruchomieniu', color:'var(--can-orange)',
    desc:'Przeliczanie zamówień klientów na zapotrzebowanie surowcowe, zbiorcze zamówienia u dostawców, przyjęcie dostawy z wykrywaniem rozbieżności. Pierwsza aplikacja dziedzinowa Canexpol.', owner:'do ustalenia'},
-  {id:'ppwr', name:'PPWR — opakowania', status:'W przygotowaniu', st:'warn', acc:'Wejście po uruchomieniu', color:'var(--can-blue)',
-   desc:'Dane opakowaniowe od dostawców i dokumentacja zgodności opakowań z rozporządzeniem UE 2025/40 (PPWR). Osobny projekt, ta sama powłoka.', owner:'do ustalenia'},
+  {id:'kjd', name:'Kontrola Jakości', status:'W przygotowaniu', st:'warn', acc:'Wejście po uruchomieniu', color:'var(--can-blue)',
+   desc:'Sprawy kontroli jakości prowadzone przez Dominikę Urbaniak. Osobny projekt, ta sama powłoka.', owner:'Dominika Urbaniak',
+   inside:'PPWR — opakowania: dane opakowaniowe od dostawców i dokumentacja zgodności opakowań z rozporządzeniem UE 2025/40'},
+  {id:'ew', name:'Ewidencje', status:'W przygotowaniu', st:'warn', acc:'Wejście po uruchomieniu', color:'var(--can-purple)',
+   desc:'Rejestry kontroli jakości: rejestr procesu produkcyjnego (kontrole wyrobu na linii) i rejestr dostaw wejściowych opakowań i etykiet z WAPRO. Osobny projekt (KJ 2.0), ta sama powłoka.', owner:'Kamil Lesinski'},
+  {id:'kjpg', name:'KJPG', status:'Działa', st:'ok', acc:'Własne konto w aplikacji (do czasu wspólnego logowania)', color:'var(--ok)', url:'https://app1.canexpol.redai.pl/kjpg/',
+   desc:'Kontrola jakości produktu gotowego: wyniki kontroli wpisywane od razu do bazy zamiast zestawień papierowych, na komputerze, tablecie i telefonie. Działa już poza powłoką, z własnym logowaniem; docelowo przechodzi do Raportu Produkcyjnego.', owner:'Mikołaj Piętka (prowadzi), Dominika Urbaniak (PO)'},
 ];
 const APP_ICONS = {
   dir:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12M5 16.5V12h14v4.5"/>',
   zs:'<path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5-10V3"/>',
-  ppwr:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+  kjd:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+  ew:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h6"/>',
+  kjpg:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
 };
 
 const TASKS = [
@@ -575,7 +584,7 @@ const TASKS = [
    who:'Ja', due:'18.11.2026 16:00', dueKind:'dzis', status:['Do decyzji','warn'], unread:false, mine:true},
   {id:'t4', app:'zs', title:'Zbiorcze zapotrzebowanie, tydzień 48', sub:'14 surowców · 6 zleceń produkcyjnych',
    who:'Zaopatrzenie', due:'20.11.2026', dueKind:'', status:['Nowe','info'], unread:true, mine:false},
-  {id:'t5', app:'ppwr', title:'Deklaracja zgodności opakowania — butelka PET 250 ml', sub:'Dokument od dostawcy opakowań do weryfikacji',
+  {id:'t5', app:'kjd', mod:'PPWR', title:'Deklaracja zgodności opakowania — butelka PET 250 ml', sub:'Dokument od dostawcy opakowań do weryfikacji',
    who:'Zaopatrzenie', due:'bez terminu', dueKind:'', status:['Nowe','info'], unread:false, mine:false},
   {id:'t6', app:'dir', title:'Potwierdź swoje dane kontaktowe', sub:'Przegląd co 6 miesięcy · zmiana zajmie minutę',
    who:'Ja', due:'30.11.2026', dueKind:'', status:['Przejęte',''], unread:false, mine:true},
@@ -594,6 +603,7 @@ const NOTIF = [
   ['Zmieniono numer wewnętrzny działu Magazyn','14.11.2026',true],
 ];
 const appName = id => APPS.find(a=>a.id===id).name;
+const taskApp = t => appName(t.app) + (t.mod ? ' · '+t.mod : '');
 
 /* ---------- Nawigacja ---------- */
 let current = 'pulpit', taskFilter = 'moje', dirTab = 'lista', selPerson = null, selDept = 'zaop', curTask = null;
@@ -645,8 +655,8 @@ function appInfo(id){
   const a=APPS.find(x=>x.id===id);
   modal(`<div class="card__head">${a.name} <span class="tag ${a.st}" style="margin-left:8px">${a.status}</span></div>
     <div class="card__body"><p style="margin-bottom:var(--s4)">${a.desc}</p>
-    <dl class="kv" style="grid-template-columns:150px 1fr"><dt>Właściciel procesu</dt><dd>${a.owner}</dd><dt>Dostęp</dt><dd>${a.acc}</dd></dl>
-    <div style="margin-top:var(--s5);display:flex;gap:var(--s2);justify-content:flex-end">${a.go?`<button class="btn btn--accent" onclick="closeModal();go('${a.go}')">Otwórz</button>`:''}<button class="btn btn--ghost" onclick="closeModal()">Zamknij</button></div></div>`);
+    <dl class="kv" style="grid-template-columns:150px 1fr"><dt>Właściciel procesu</dt><dd>${a.owner}</dd><dt>Dostęp</dt><dd>${a.acc}</dd>${a.inside?`<dt>W środku</dt><dd>${a.inside}</dd>`:''}</dl>
+    <div style="margin-top:var(--s5);display:flex;gap:var(--s2);justify-content:flex-end">${a.go?`<button class="btn btn--accent" onclick="closeModal();go('${a.go}')">Otwórz</button>`:''}${a.url?`<a class="btn btn--accent" href="${a.url}" target="_blank" rel="noopener">Otwórz w nowej karcie</a>`:''}<button class="btn btn--ghost" onclick="closeModal()">Zamknij</button></div></div>`);
 }
 function renderApps(){
   document.getElementById('apps-all').innerHTML = APPS.map(tile).join('') + tile({slot:true});
@@ -658,7 +668,7 @@ function renderPulpit(){
   const today = TASKS.filter(t=>otw(t) && t.mine && (t.dueKind==='dzis'||t.dueKind==='po'));
   document.getElementById('pulpit-tasks').innerHTML = `<table><tbody>${today.length?'':'<tr><td style="padding:24px;text-align:center" class="muted">Na dziś nie masz zadań. Sprawdź <a href="#" onclick="go(\'zadania\',\'moje\');return false">wszystkie swoje zadania</a>.</td></tr>'}${today.map(t=>`
     <tr class="row" onclick="go('zadanie','${t.id}')"><td class="unread">${t.unread?'<i></i>':''}</td>
-    <td><strong>${t.title}</strong><div class="caption">${appName(t.app)}</div></td>
+    <td><strong>${t.title}</strong><div class="caption">${taskApp(t)}</div></td>
     <td class="mono" style="width:150px;${t.dueKind==='po'?'color:var(--bad)':''}">${t.due}</td>
     <td style="width:150px"><span class="tag ${t.status[1]}">${t.status[0]}</span></td></tr>`).join('')}</tbody></table>`;
   const nl = NOTIF.map(([t,w,r])=>`<li><span class="dotm ${r?'read':''}"></span><span>${t}</span><span class="when">${w}</span></li>`).join('');
@@ -684,7 +694,7 @@ function renderTasks(){
     html += `<tr class="grouphead"><td colspan="7">${a.name}<span class="counts">${g.length}${unread?` · nieprzeczytane ${unread}`:''}${late?` · po terminie ${late}`:''}${a.st!=='ok'?' · przykład z aplikacji w przygotowaniu':''}</span></td></tr>`;
     html += g.map(t=>`<tr class="row" onclick="go('zadanie','${t.id}')"><td class="unread">${t.unread?'<i></i>':''}</td>
       <td>${t.unread?`<strong>${t.title}</strong>`:t.title}<div class="caption">${t.sub}</div></td>
-      <td>${a.name}</td><td>${t.who==='Ja'?'Ja':`<span class="muted">${t.who}</span>`}</td>
+      <td>${taskApp(t)}</td><td>${t.who==='Ja'?'Ja':`<span class="muted">${t.who}</span>`}</td>
       <td class="mono" style="${t.dueKind==='po'?'color:var(--bad)':''}">${t.due}</td>
       <td><span class="tag ${t.status[1]}">${t.status[0]}</span></td>
       <td><div class="rowactions">${t.mine?'':`<button class="btn btn--ghost" onclick="event.stopPropagation();przejmij('${t.id}')">Przejmij</button>`}<button class="btn btn--second">Otwórz</button></div></td></tr>`).join('');
@@ -695,7 +705,7 @@ function renderTasks(){
 function renderTask(id){
   const t = TASKS.find(x=>x.id===id) || TASKS[0];
   curTask = t.id; if(t.unread){ t.unread=false; liczniki(); }
-  document.getElementById('td-app').textContent = appName(t.app);
+  document.getElementById('td-app').textContent = taskApp(t);
   document.getElementById('td-title').textContent = t.title;
   document.getElementById('td-sub').innerHTML = `${t.sub} · termin <span class="mono">${t.due}</span> · <span class="tag ${t.status[1]}">${t.status[0]}</span>`;
   const body = document.getElementById('td-body');
@@ -730,7 +740,7 @@ function renderTask(id){
   } else {
     body.innerHTML = `<div class="card"><div class="card__head">Szczegóły</div><div class="card__body">
       <p style="margin-bottom:var(--s4)">${t.sub}.</p>
-      <dl class="kv"><dt>Aplikacja</dt><dd>${appName(t.app)}</dd><dt>Przypisane</dt><dd>${t.who==='Ja'?'Marta Szymańska':t.who}</dd><dt>Termin</dt><dd class="mono">${t.due}</dd></dl>
+      <dl class="kv"><dt>Aplikacja</dt><dd>${taskApp(t)}</dd><dt>Przypisane</dt><dd>${t.who==='Ja'?'Marta Szymańska':t.who}</dd><dt>Termin</dt><dd class="mono">${t.due}</dd></dl>
       <div class="note" style="margin-top:var(--s5)">W makiecie pełny widok decyzji pokazuje zadanie <a href="#" onclick="go('zadanie','t1');return false">„Szkic zamówienia do dostawcy”</a>. Pozostałe zadania mają ten sam układ: propozycja, decyzja, historia.</div>
       <div style="margin-top:var(--s5);display:flex;gap:var(--s3)">${t.done?`<span class="tag ok">Zamknięte</span>`:`<button class="btn btn--accent" onclick="decide('Zadanie zamknięte (makieta).')">Zrobione</button>`}<button class="btn btn--ghost" onclick="go('zadania')">Wróć do listy</button></div>
     </div></div>`;
@@ -884,8 +894,11 @@ const SCEN=[
   ['4.4','Kliknij swoje nazwisko, potem <b>Zmień swoje dane kontaktowe</b>, zmień <b>Telefon wewnętrzny</b> z 611 na <b>615</b> i kliknij <b>Zapisz</b>.','Karta pokazuje <b>wewn. 615</b>. Pole <b>Stanowisko</b> było zablokowane, bo zmienia je dział kadr. Zadanie „Potwierdź swoje dane kontaktowe” zamyka się samo: <b>Moje</b> z <b>7</b> do <b>6</b>, <b>Zamknięte</b> z <b>1</b> do <b>2</b>.','struktura:p-szymanska','Kto w Canexpol utrzymuje dane struktury (kadry czy IT) i skąd bierzemy je na start: eksport z systemu kadrowego czy arkusz?'],
  ]},
  {t:'Aplikacje', p:[
-  ['5.1','W menu kliknij <b>Aplikacje</b>.','<b>3</b> aplikacje: <b>Struktura i kontakty</b> (Działa) oraz <b>Zamówienia Surowców</b> i <b>PPWR — opakowania</b> (W przygotowaniu), a obok pole <b>Miejsce na kolejną aplikację</b>. Każda działa w tej samej powłoce, z jednym logowaniem.','aplikacje',''],
-  ['5.2','Kliknij kafel <b>Zamówienia Surowców</b>.','Okno z opisem aplikacji, <b>Właściciel procesu: do ustalenia</b> i <b>Dostęp: Wejście po uruchomieniu</b>. Nie ma przycisku <b>Otwórz</b>, bo aplikacja jeszcze nie działa. Kafel <b>Struktura i kontakty</b> ma przycisk <b>Otwórz</b>.','aplikacje','Kto jest właścicielem procesu w Zamówieniach Surowców i w PPWR (wpis na kaflu)?'],
+  ['5.1','W menu kliknij <b>Aplikacje</b>.','<b>5</b> aplikacji: <b>Struktura i kontakty</b> i <b>KJPG</b> (Działa) oraz <b>Zamówienia Surowców</b>, <b>Kontrola Jakości</b> i <b>Ewidencje</b> (W przygotowaniu), a obok pole <b>Miejsce na kolejną aplikację</b>. Każda działa w tej samej powłoce, z jednym logowaniem.','aplikacje',''],
+  ['5.2','Kliknij kafel <b>Zamówienia Surowców</b>.','Okno z opisem aplikacji, <b>Właściciel procesu: do ustalenia</b> i <b>Dostęp: Wejście po uruchomieniu</b>. Nie ma przycisku <b>Otwórz</b>, bo aplikacja jeszcze nie działa. Kafel <b>Struktura i kontakty</b> ma przycisk <b>Otwórz</b>.','aplikacje','Kto jest właścicielem procesu w Zamówieniach Surowców (wpis na kaflu)?'],
+  ['5.3','Kliknij kafel <b>Kontrola Jakości</b>.','Okno z opisem aplikacji, <b>Właściciel procesu: Dominika Urbaniak</b>, <b>Dostęp: Wejście po uruchomieniu</b> i <b>W środku: PPWR — opakowania</b>. Osobnego kafla PPWR nie ma.','aplikacje',''],
+  ['5.4','Zamknij okno i kliknij kafel <b>Ewidencje</b>.','Okno z opisem: rejestr procesu produkcyjnego i rejestr dostaw wejściowych, <b>Właściciel procesu: Kamil Lesinski</b>, <b>Dostęp: Wejście po uruchomieniu</b>. To osobna aplikacja, nie część kafla Kontrola Jakości.','aplikacje','Czy „Ewidencje” zostaje nazwą docelową aplikacji projektu KJ 2.0?'],
+  ['5.5','Zamknij okno i kliknij kafel <b>KJPG</b>.','Okno z opisem kontroli jakości produktu gotowego, <b>Właściciel procesu: Mikołaj Piętka (prowadzi), Dominika Urbaniak (PO)</b>, <b>Dostęp: Własne konto w aplikacji (do czasu wspólnego logowania)</b> i przycisk <b>Otwórz w nowej karcie</b>, który prowadzi do działającej aplikacji z osobnym logowaniem.','aplikacje','Kiedy KJPG przechodzi na wspólne logowanie Intranetu i czy kafel zostaje po przeniesieniu do Raportu Produkcyjnego?'],
  ]},
  {t:'Planowane kolejne obszary', o:'Tych ekranów w makiecie jeszcze nie ma. Pokazujemy tylko miejsce i zbieramy decyzje.', p:[
   ['6.1','Na kaflach w <b>Aplikacjach</b> zobacz napis pod statusem: <b>Masz dostęp</b> albo <b>Wejście po uruchomieniu</b>.','W makiecie jest jedna rola: specjalista ds. zamówień. W etapie 2 dostęp do każdej aplikacji wynika z roli (US-26), a napis na kaflu mówi, czy możesz wejść.','aplikacje','Jakie role na start: pracownik, specjalista ds. zamówień, kierownik, administrator? Kto nadaje role?'],
@@ -898,7 +911,7 @@ const SC_WNIOSKI=`<ul>
 <li><b>Decyzja zostaje u człowieka:</b> szkic zamówienia na 18 600,00 zł netto wychodzi do dostawcy dopiero po „Zatwierdź i wyślij”, a odrzucenie wymaga powodu.</li>
 <li><b>Liczniki żyją:</b> przejęcie, zatwierdzenie i zapis kontaktu zmieniają liczby od razu (Moje 7 → 8 → 7 → 6).</li>
 <li><b>Struktura z jednego źródła:</b> 28 osób w 11 działach i 3 pionach, trzy widoki tych samych danych; swój telefon zmienia pracownik, stanowisko dział kadr.</li>
-<li><b>Miejsce na aplikacje:</b> 1 działa, 2 w przygotowaniu, kolejne dochodzą do tej samej powłoki bez nowego logowania.</li>
+<li><b>Miejsce na aplikacje:</b> 2 działają, 3 w przygotowaniu, kolejne dochodzą do tej samej powłoki bez nowego logowania.</li>
 <li><b>Do decyzji:</b> drugi składnik i SSO (P-02), wskaźniki roli (US-23), role na start (US-26), administrator i dziennik (US-21, US-27), źródło danych kadrowych, próg drugiej akceptacji zamówień.</li>
 </ul>`;
 const SC=[...SCEN.flatMap((g,gi)=>g.p.map((p,pi)=>({gi,pi,id:p[0],dz:p[1],ow:p[2],go:p[3],us:p[4]}))),{gi:SCEN.length,id:'wnioski'}];
