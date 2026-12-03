@@ -11,7 +11,7 @@ slowa: półki, stara półka, context_files, skasowanie, kopia, intranet, kontr
 # Protokół skasowania starej półki: intranet (Półki C)
 
 Wydanie 1 · 24.11.2026 · rozmowa zad002SkasowanieStarejPolkiIntranetu (ZAD-002). Uzupełnia listę z ZAD-001
-(`outputs/bez-kamienia/lista-uzupelniajaca-intranet.md`, rozdz. 4). Ustalenia z wywiadu z Pawłem 24.11.2026.
+(`outputs/KM-2-fundament-wdrozenia-gotowy/lista-uzupelniajaca-intranet.md`, rozdz. 4). Ustalenia z wywiadu z Pawłem 24.11.2026.
 
 ## 1. Próg skasowania (lista migracji helpDesk, rozdz. 1 pkt 4)
 
