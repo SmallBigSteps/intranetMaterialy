@@ -1,20 +1,20 @@
 <!--
-opis: Klikalna makieta HTML Intranetu Canexpol (jeden plik) ze scenariuszem testowym w panelu z prawej: 22 kroki od logowania z drugim składnikiem przez pulpit i zadania do Struktury i kontaktów zakładu w Mińsku oraz katalogu aplikacji; liczniki na żywo, notatki do pobrania w .md.
+opis: Klikalna makieta HTML Intranetu Canexpol (jeden plik) ze scenariuszem testowym w panelu z prawej: 22 kroki od logowania (drugi składnik tylko dla administratorów) przez pulpit i zadania do Struktury i kontaktów zakładu w Mińsku oraz katalogu aplikacji; liczniki na żywo, notatki do pobrania w .md.
 rodzaj: wynik
 zadanie: ZAD-007
 kamien: KM-1 Makieta HTML
 rozmowa: km1MakietaHtml
-zmiana: 24.11.2026, km1MakietaHtml; 02.12.2026, zad019KafelKj20 (ZAD-019: kafel KJ 2.0 Domi z PPWR w środku); 02.12.2026, zad021RozdzielenieNazwAplikacjiKj (ZAD-021: kafel przemianowany na Kontrola Jakości, dodane Ewidencje i KJPG)
+zmiana: 24.11.2026, km1MakietaHtml; 02.12.2026, zad019KafelKj20 (ZAD-019: kafel KJ 2.0 Domi z PPWR w środku); 02.12.2026, zad021RozdzielenieNazwAplikacjiKj (ZAD-021: kafel przemianowany na Kontrola Jakości, dodane Ewidencje i KJPG); 03.12.2026, zad011DecyzjaDrugiSkladnikI (ZAD-011: logowanie bez kodu dla ról operacyjnych, kod tylko dla administratorów, bez zapamiętywania urządzenia)
 status: do akceptacji
 -->
 <!DOCTYPE html>
 <!--
-opis: Klikalna makieta HTML Intranetu Canexpol w jednym pliku ze scenariuszem testowym (22 kroki, panel z prawej, notatki do pobrania): logowanie z drugim składnikiem, pulpit z licznikami, zadania z decyzją człowieka, Struktura i kontakty dla zakładu w Mińsku, katalog aplikacji (Struktura i kontakty, KJPG, Zamówienia Surowców, Kontrola Jakości z PPWR w środku, Ewidencje). Dane przykładowe.
+opis: Klikalna makieta HTML Intranetu Canexpol w jednym pliku ze scenariuszem testowym (22 kroki, panel z prawej, notatki do pobrania): logowanie hasłem, drugi składnik tylko dla administratorów, pulpit z licznikami, zadania z decyzją człowieka, Struktura i kontakty dla zakładu w Mińsku, katalog aplikacji (Struktura i kontakty, KJPG, Zamówienia Surowców, Kontrola Jakości z PPWR w środku, Ewidencje). Dane przykładowe.
 rodzaj: wynik
 zadanie: ZAD-007
 etap: KM-1
 rozmowa: km1MakietaHtml
-zmiana: 24.11.2026, km1MakietaHtml (Paweł Mazek): dopisany scenariusz testowy i liczniki na żywo; 02.12.2026, zad019KafelKj20 (Paweł Mazek), ZAD-019: kafel PPWR — opakowania zastąpiony kaflem KJ 2.0 Domi z PPWR w środku; 02.12.2026, zad021RozdzielenieNazwAplikacjiKj (Paweł Mazek), ZAD-021: KJ 2.0 Domi przemianowane na Kontrola Jakości, dodane kafle Ewidencje (Kamil Lesinski) i KJPG (działa, osobne logowanie)
+zmiana: 24.11.2026, km1MakietaHtml (Paweł Mazek): dopisany scenariusz testowy i liczniki na żywo; 02.12.2026, zad019KafelKj20 (Paweł Mazek), ZAD-019: kafel PPWR — opakowania zastąpiony kaflem KJ 2.0 Domi z PPWR w środku; 02.12.2026, zad021RozdzielenieNazwAplikacjiKj (Paweł Mazek), ZAD-021: KJ 2.0 Domi przemianowane na Kontrola Jakości, dodane kafle Ewidencje (Kamil Lesinski) i KJPG (działa, osobne logowanie); 03.12.2026, zad011DecyzjaDrugiSkladnikI (Paweł Mazek), ZAD-011: Marta loguje się samym hasłem, krok z kodem tylko dla administratorów, usunięte „Zapamiętaj to urządzenie na 30 dni”
 status: do akceptacji
 slowa: makieta, HTML, powłoka, logowanie, pulpit, zadania, struktura, kontakty, aplikacje, marka Canexpol, scenariusz testowy
 -->
@@ -314,26 +314,26 @@ body.scen-open .toast{right:424px}
   </div>
   <div class="login__form">
     <div class="login__box">
-      <div class="steps"><span class="on" id="st1"></span><span id="st2"></span></div>
+      <div class="steps hidden" id="login-steps"><span class="on" id="st1"></span><span id="st2"></span></div>
 
       <div id="login-step1">
         <h1>Zaloguj się</h1>
-        <p class="lead">Użyj konta służbowego Canexpol.</p>
+        <p class="lead">Użyj służbowego adresu e-mail i hasła do Intranetu.</p>
         <div class="field"><label for="l-mail">Adres e-mail</label><input id="l-mail" type="email" value="marta.szymanska@przyklad.pl"></div>
         <div class="field"><label for="l-pass">Hasło</label><input id="l-pass" type="password" value="makieta123"><div class="help"><a href="#" onclick="toast('Reset hasła: link wysyłany na adres służbowy (poza zakresem makiety).');return false">Nie pamiętasz hasła?</a></div></div>
-        <button class="btn btn--accent btn--block" onclick="loginStep(2)">Dalej</button>
+        <button class="btn btn--accent btn--block" onclick="enterApp()">Zaloguj</button>
+        <p style="margin-top:var(--s4);font-size:13px"><a href="#" onclick="loginStep(2);return false">Konto administratora: zobacz krok z kodem</a></p>
       </div>
 
       <div id="login-step2" class="hidden">
         <h1>Potwierdź, że to Ty</h1>
-        <p class="lead">Wpisz 6-cyfrowy kod z aplikacji uwierzytelniającej w telefonie.</p>
+        <p class="lead">Twoja rola wymaga drugiego składnika. Wpisz 6-cyfrowy kod z aplikacji uwierzytelniającej w telefonie.</p>
         <div class="field">
           <label>Kod jednorazowy</label>
           <div class="code" id="code"></div>
-          <div class="help">Kod zmienia się co 30 sekund. W makiecie zadziała dowolny.</div>
+          <div class="help">Kod zmienia się co 30 sekund i jest potrzebny przy każdym logowaniu. Nie masz telefonu? Wpisz jeden z kodów zapasowych. W makiecie zadziała dowolny.</div>
         </div>
-        <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:var(--s5)"><input type="checkbox" checked> Zapamiętaj to urządzenie na 30 dni</label>
-        <button class="btn btn--accent btn--block" onclick="enterApp()">Zaloguj</button>
+        <button class="btn btn--accent btn--block" style="margin-top:var(--s5)" onclick="enterApp()">Zaloguj</button>
         <p style="margin-top:var(--s4);font-size:13px"><a href="#" onclick="loginStep(1);return false">← Wróć</a></p>
       </div>
     </div>
@@ -613,8 +613,9 @@ const otw = t => !t.done;
 function loginStep(n){
   document.getElementById('login-step1').classList.toggle('hidden', n!==1);
   document.getElementById('login-step2').classList.toggle('hidden', n!==2);
+  document.getElementById('login-steps').classList.toggle('hidden', n!==2);
   document.getElementById('st2').classList.toggle('on', n===2);
-  if(n===2){ const c=document.querySelector('#code input'); c && c.focus(); }
+  if(n===2){ document.querySelectorAll('#code input').forEach(i=>i.value=''); const c=document.querySelector('#code input'); c && c.focus(); }
 }
 function enterApp(view='pulpit', arg){
   document.getElementById('v-login').classList.add('hidden');
@@ -870,12 +871,12 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
    Liczby w efektach potwierdza test w jsdom, nie pamięć. */
 const SC_TYTUL='Intranet Canexpol: notatki ze scenariusza', SC_PLIK='notatki-intranet-canexpol.md', SC_KLUCZ='intranet-canexpol-scenariusz-v1';
 const SCEN=[
- {t:'Cel i punkt wyjścia', o:'Sprawdzamy, czy Intranet wystarczy specjaliście ds. zamówień jako jedno miejsce na początek dnia: wejście z drugim składnikiem, zadania z kilku aplikacji z decyzją człowieka, ludzie i kontakty zakładu oraz miejsce na kolejne aplikacje. Przechodzi Marta Szymańska, Zaopatrzenie, zakład Mińsk Mazowiecki.', p:[
+ {t:'Cel i punkt wyjścia', o:'Sprawdzamy, czy Intranet wystarczy specjaliście ds. zamówień jako jedno miejsce na początek dnia: wejście samym hasłem (kod z telefonu tylko dla administratorów), zadania z kilku aplikacji z decyzją człowieka, ludzie i kontakty zakładu oraz miejsce na kolejne aplikacje. Przechodzi Marta Szymańska, Zaopatrzenie, zakład Mińsk Mazowiecki.', p:[
   ['0.1','Kliknij <b>Przywróć dane testowe</b>, żeby wszyscy zaczynali od tego samego stanu.','Makieta udaje <b>środę 18.11.2026, 09:40</b> i wraca na ekran logowania. Marta ma <b>7</b> zadań, w tym <b>2</b> nieprzeczytane, <b>1</b> po terminie i <b>2</b> z terminem dziś. W zakładzie jest <b>28</b> osób w <b>11</b> działach. Notatki ze scenariusza zostają.','reset',''],
  ]},
  {t:'Logowanie', p:[
-  ['1.1','Na ekranie <b>Zaloguj się</b> kliknij <b>Dalej</b> (adres e-mail i hasło są już wpisane).','Pojawia się krok 2 z 2 <b>Potwierdź, że to Ty</b> z polem na <b>6-cyfrowy</b> kod z aplikacji w telefonie. Bez kodu nie da się wejść: hasło samo nie wystarcza.','login','P-02: drugi składnik obowiązkowy dla wszystkich czy tylko dla administratora i ról, które zmieniają dostawcę? Logowanie kontem służbowym Canexpol (SSO) zamiast osobnego hasła?'],
-  ['1.2','Wpisz dowolne <b>6</b> cyfr w pola kodu.','Po szóstej cyfrze wchodzisz na <b>Pulpit</b> bez klikania. Pole <b>Zapamiętaj to urządzenie na 30 dni</b> jest zaznaczone, więc przez 30 dni kod nie będzie potrzebny na tym komputerze.','','Czy 30 dni zapamiętania urządzenia zgadza się z zasadami IT Canexpol, także na komputerach wspólnych na hali?'],
+  ['1.1','Na ekranie <b>Zaloguj się</b> kliknij <b>Zaloguj</b> (adres e-mail i hasło są już wpisane).','Wchodzisz od razu na <b>Pulpit</b>, bez kodu z telefonu: rola specjalisty ds. zamówień loguje się samym hasłem. Sesja trwa <b>12 godzin</b>. Logowanie kontem firmowym Canexpol (SSO) wejdzie w kolejnym etapie.','login',''],
+  ['1.2','Na ekranie logowania kliknij <b>Konto administratora: zobacz krok z kodem</b> i wpisz dowolne <b>6</b> cyfr.','Krok 2 z 2 <b>Potwierdź, że to Ty</b> widzą tylko administratorzy techniczni i biznesowi. Kod jest potrzebny <b>przy każdym logowaniu</b>, nie ma pola „Zapamiętaj to urządzenie”. Po szóstej cyfrze wchodzisz na <b>Pulpit</b> bez klikania (w makiecie jako Marta).','login',''],
  ]},
  {t:'Pulpit i lista zadań', p:[
   ['2.1','Na <b>Pulpicie</b> przeczytaj cztery kafle u góry.','<b>Moje zadania 7</b> (2 nieprzeczytane), <b>Po terminie 1</b> (najstarsze od 17.11.2026), <b>Termin dziś 2</b> (najbliższy o 14:00). Czwarty kafel <b>Wskaźniki mojej roli</b> jest pusty do czasu uruchomienia Zamówień Surowców. Te same liczby są w skrótach na górnym pasku.','pulpit','US-23: jakie 2–3 wskaźniki ma widzieć specjalista ds. zamówień (np. zamówienia czekające na akceptację, dostawy opóźnione, surowce poniżej stanu)?'],
@@ -912,7 +913,8 @@ const SC_WNIOSKI=`<ul>
 <li><b>Liczniki żyją:</b> przejęcie, zatwierdzenie i zapis kontaktu zmieniają liczby od razu (Moje 7 → 8 → 7 → 6).</li>
 <li><b>Struktura z jednego źródła:</b> 28 osób w 11 działach i 3 pionach, trzy widoki tych samych danych; swój telefon zmienia pracownik, stanowisko dział kadr.</li>
 <li><b>Miejsce na aplikacje:</b> 2 działają, 3 w przygotowaniu, kolejne dochodzą do tej samej powłoki bez nowego logowania.</li>
-<li><b>Do decyzji:</b> drugi składnik i SSO (P-02), wskaźniki roli (US-23), role na start (US-26), administrator i dziennik (US-21, US-27), źródło danych kadrowych, próg drugiej akceptacji zamówień.</li>
+<li><b>Rozstrzygnięte (ZAD-011):</b> role operacyjne logują się hasłem, kod z telefonu tylko dla administratorów i przy każdym logowaniu, SSO w kolejnym etapie.</li>
+<li><b>Do decyzji:</b> wskaźniki roli (US-23), role na start (US-26), administrator i dziennik (US-21, US-27), źródło danych kadrowych, próg drugiej akceptacji zamówień.</li>
 </ul>`;
 const SC=[...SCEN.flatMap((g,gi)=>g.p.map((p,pi)=>({gi,pi,id:p[0],dz:p[1],ow:p[2],go:p[3],us:p[4]}))),{gi:SCEN.length,id:'wnioski'}];
 const SC_EKRAN={login:'Logowanie',pulpit:'Pulpit',zadania:'Zadania',zadanie:'Szczegóły zadania',struktura:'Struktura i kontakty',schemat:'Schemat',dzial:'Widok działu',aplikacje:'Aplikacje'};
