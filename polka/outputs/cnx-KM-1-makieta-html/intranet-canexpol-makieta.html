@@ -4,7 +4,7 @@ rodzaj: wynik
 zadanie: ZAD-007
 kamien: KM-1 Makieta HTML
 rozmowa: km1MakietaHtml
-zmiana: 24.11.2026, km1MakietaHtml; 02.12.2026, zad019KafelKj20 (ZAD-019: kafel KJ 2.0 Domi z PPWR w środku); 02.12.2026, zad021RozdzielenieNazwAplikacjiKj (ZAD-021: kafel przemianowany na Kontrola Jakości, dodane Ewidencje i KJPG); 03.12.2026, zad011DecyzjaDrugiSkladnikI (ZAD-011: logowanie bez kodu dla ról operacyjnych, kod tylko dla administratorów, bez zapamiętywania urządzenia)
+zmiana: 24.11.2026, km1MakietaHtml; 02.12.2026, zad019KafelKj20 (ZAD-019: kafel KJ 2.0 Domi z PPWR w środku); 02.12.2026, zad021RozdzielenieNazwAplikacjiKj (ZAD-021: kafel przemianowany na Kontrola Jakości, dodane Ewidencje i KJPG); 03.12.2026, zad011DecyzjaDrugiSkladnikI (ZAD-011: logowanie bez kodu dla ról operacyjnych, kod tylko dla administratorów, bez zapamiętywania urządzenia); 03.12.2026, zad015ZakresWyszukiwarkiIntranetu (ZAD-015: zakres wyszukiwarki w kroku 4.1, bez numerów wewnętrznych); 03.12.2026, zad016ZadaniaZamknieteICykliczne (ZAD-016: krok 6.3 bez zadań cyklicznych, przegląd kontaktów jako zadanie jednorazowe)
 status: do akceptacji
 -->
 <!DOCTYPE html>
@@ -14,7 +14,7 @@ rodzaj: wynik
 zadanie: ZAD-007
 etap: KM-1
 rozmowa: km1MakietaHtml
-zmiana: 24.11.2026, km1MakietaHtml (Paweł Mazek): dopisany scenariusz testowy i liczniki na żywo; 02.12.2026, zad019KafelKj20 (Paweł Mazek), ZAD-019: kafel PPWR — opakowania zastąpiony kaflem KJ 2.0 Domi z PPWR w środku; 02.12.2026, zad021RozdzielenieNazwAplikacjiKj (Paweł Mazek), ZAD-021: KJ 2.0 Domi przemianowane na Kontrola Jakości, dodane kafle Ewidencje (Kamil Lesinski) i KJPG (działa, osobne logowanie); 03.12.2026, zad011DecyzjaDrugiSkladnikI (Paweł Mazek), ZAD-011: Marta loguje się samym hasłem, krok z kodem tylko dla administratorów, usunięte „Zapamiętaj to urządzenie na 30 dni”
+zmiana: 24.11.2026, km1MakietaHtml (Paweł Mazek): dopisany scenariusz testowy i liczniki na żywo; 02.12.2026, zad019KafelKj20 (Paweł Mazek), ZAD-019: kafel PPWR — opakowania zastąpiony kaflem KJ 2.0 Domi z PPWR w środku; 02.12.2026, zad021RozdzielenieNazwAplikacjiKj (Paweł Mazek), ZAD-021: KJ 2.0 Domi przemianowane na Kontrola Jakości, dodane kafle Ewidencje (Kamil Lesinski) i KJPG (działa, osobne logowanie); 03.12.2026, zad011DecyzjaDrugiSkladnikI (Paweł Mazek), ZAD-011: Marta loguje się samym hasłem, krok z kodem tylko dla administratorów, usunięte „Zapamiętaj to urządzenie na 30 dni”; 03.12.2026, zad015ZakresWyszukiwarkiIntranetu (Paweł Mazek), ZAD-015: podpowiedź wyszukiwarki „Szukaj osoby, zadania, dokumentu…”, krok 4.1 według decyzji o zakresie wyszukiwarki, bez numerów wewnętrznych (telefon służbowy zamiast wewn.), kroki 4.3–4.4 poprawione
 status: do akceptacji
 slowa: makieta, HTML, powłoka, logowanie, pulpit, zadania, struktura, kontakty, aplikacje, marka Canexpol, scenariusz testowy
 -->
@@ -218,7 +218,7 @@ td.unread i{display:block;width:4px;height:44px;background:var(--can-orange);bor
 .person .avatar{width:32px;height:32px;font-size:12px}
 .person .who{flex:1;min-width:0}
 .person .who small{display:block;color:var(--muted);font-size:12px}
-.person .ph{font-family:var(--f-mono);font-size:12px;color:var(--muted);width:90px}
+.person .ph{font-family:var(--f-mono);font-size:12px;color:var(--muted);width:120px}
 .person .em{font-size:13px;width:240px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .panel{background:var(--white);border:1px solid var(--line);border-radius:var(--r);position:sticky;top:76px}
 .panel__top{padding:var(--s5);display:flex;gap:var(--s4);align-items:center;border-bottom:1px solid var(--line)}
@@ -363,7 +363,7 @@ body.scen-open .toast{right:424px}
 
   <div class="main">
     <div class="topbar">
-      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="global-search" placeholder="Szukaj osoby, działu, zadania…" onkeydown="if(event.key==='Enter'){globalSearch(this.value)}"></label>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="global-search" placeholder="Szukaj osoby, zadania, dokumentu…" onkeydown="if(event.key==='Enter'){globalSearch(this.value)}"></label>
       <div class="shortcuts">
         <div class="shortcut" onclick="go('zadania','moje')">Moje zadania <b id="sc-mine">7</b></div>
         <div class="shortcut" onclick="go('zadania','po')">Po terminie <b class="bad" id="sc-po">1</b></div>
@@ -452,7 +452,7 @@ body.scen-open .toast{right:424px}
           <div>
             <div id="dir-lista">
               <div class="bar">
-                <label class="search" style="max-width:none;background:var(--white)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="dir-q" placeholder="Szukaj po imieniu, nazwisku, stanowisku, numerze…" oninput="renderList()"></label>
+                <label class="search" style="max-width:none;background:var(--white)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="dir-q" placeholder="Szukaj po imieniu, nazwisku, stanowisku, dziale, telefonie…" oninput="renderList()"></label>
                 <button class="chip" onclick="toggleAll(true)">Rozwiń wszystkie</button>
                 <button class="chip" onclick="toggleAll(false)">Zwiń</button>
               </div>
@@ -517,7 +517,7 @@ const DEPTS = [
   {id:'bhp', name:'BHP i środowisko', place:'Budynek A, parter'},
   {id:'kadry', name:'Kadry', place:'Budynek A, I piętro'},
 ];
-// [id, imię i nazwisko, stanowisko, dział, przełożony, wewn., komórka]
+// [id, imię i nazwisko, stanowisko, dział, przełożony, dawny nr wewn. (nie pokazywany, ZAD-015), telefon służbowy kom.]
 const P = [
   ['p-zielinski','Tomasz Zieliński','Dyrektor zakładu','dyr',null,'100','600 100 100'],
   ['p-lis','Iwona Lis','Asystentka dyrekcji','dyr','p-zielinski','101','600 100 101'],
@@ -586,7 +586,7 @@ const TASKS = [
    who:'Zaopatrzenie', due:'20.11.2026', dueKind:'', status:['Nowe','info'], unread:true, mine:false},
   {id:'t5', app:'kjd', mod:'PPWR', title:'Deklaracja zgodności opakowania — butelka PET 250 ml', sub:'Dokument od dostawcy opakowań do weryfikacji',
    who:'Zaopatrzenie', due:'bez terminu', dueKind:'', status:['Nowe','info'], unread:false, mine:false},
-  {id:'t6', app:'dir', title:'Potwierdź swoje dane kontaktowe', sub:'Przegląd co 6 miesięcy · zmiana zajmie minutę',
+  {id:'t6', app:'dir', title:'Potwierdź swoje dane kontaktowe', sub:'Prośba działu kadr · zmiana zajmie minutę',
    who:'Ja', due:'30.11.2026', dueKind:'', status:['Przejęte',''], unread:false, mine:true},
   {id:'t7', app:'dir', title:'Nowa osoba w zespole — Piotr Kubiak', sub:'Pokaż zespołowi i uzupełnij zastępstwo',
    who:'Ja', due:'22.11.2026', dueKind:'', status:['Przejęte',''], unread:false, mine:true},
@@ -600,7 +600,7 @@ const NOTIF = [
   ['Zadanie „Rozbieżność przy przyjęciu dostawy — masło shea” jest po terminie','dziś 07:00',false],
   ['Karolina Michalska przekazała Ci zbiorcze zapotrzebowanie, tydzień 48','wczoraj 15:40',false],
   ['Aplikacja Zamówienia Surowców: start testów planowany po akceptacji makiety','17.11.2026',true],
-  ['Zmieniono numer wewnętrzny działu Magazyn','14.11.2026',true],
+  ['Zaktualizowano telefony służbowe działu Magazyn','14.11.2026',true],
 ];
 const appName = id => APPS.find(a=>a.id===id).name;
 const taskApp = t => appName(t.app) + (t.mod ? ' · '+t.mod : '');
@@ -779,7 +779,7 @@ function personRow(p){
   return `<div class="person ${selPerson===p.id?'sel':''}" onclick="openPersonById('${p.id}')">
     <span class="avatar ${color(p.id)}">${initials(p.name)}</span>
     <span class="who">${p.name}${p.id===ME?' <span class="tag info">To Ty</span>':''}<small>${p.role}</small></span>
-    <span class="ph">wewn. ${p.ext}</span><span class="em">${p.mail}</span></div>`;
+    <span class="ph">${p.mob?'+48 '+p.mob:'—'}</span><span class="em">${p.mail}</span></div>`;
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{dirTab=b.dataset.tab;renderDir();}));
 function renderDir(){
@@ -793,7 +793,7 @@ function renderDir(){
 let openDepts = new Set(['zaop']);
 function renderList(){
   const q=(document.getElementById('dir-q').value||'').toLowerCase().trim();
-  const match=p=>!q||[p.name,p.role,p.ext,p.mob||'',p.mail,deptById[p.dept].name].join(' ').toLowerCase().includes(q);
+  const match=p=>!q||[p.name,p.role,p.mob||'',(p.mob||'').replace(/ /g,''),p.mail,deptById[p.dept].name].join(' ').toLowerCase().includes(q);
   let html='';
   DEPTS.forEach(d=>{
     const ppl=P.filter(p=>p.dept===d.id && match(p)); if(!ppl.length) return;
@@ -823,7 +823,7 @@ function renderDept(){
       <div><div class="caption">Kierownik</div><a href="#" onclick="openPersonById('${h.id}');return false">${h.name}</a></div>
       <div><div class="caption">Podlega</div>${h.boss?byId[h.boss].name:'—'}</div>
       <div><div class="caption">Liczba osób</div><span class="mono">${ppl.length}</span></div>
-      <div><div class="caption">Telefon działu</div><span class="mono">wewn. ${h.ext}</span></div>
+      <div><div class="caption">Telefon kierownika</div><span class="mono">${h.mob?'+48 '+h.mob:'—'}</span></div>
     </div>${ppl.map(personRow).join('')}</div>`;
 }
 function openPersonById(id){ selPerson=id; if(current!=='struktura'){ go('struktura'); } else renderDir(); }
@@ -836,26 +836,24 @@ function renderPanel(){
       <dl class="kv">
         <dt>Dział</dt><dd><a href="#" onclick="selDept='${p.dept}';dirTab='dzial';renderDir();return false">${deptById[p.dept].name}</a></dd>
         <dt>Przełożony</dt><dd>${boss?`<a href="#" onclick="openPersonById('${boss.id}');return false">${boss.name}</a>`:'—'}</dd>
-        <dt>Telefon</dt><dd class="mono">wewn. ${p.ext}</dd>
-        <dt>Komórka</dt><dd class="mono">${p.mob?'+48 '+p.mob:'<span class="muted">nie podano</span>'}</dd>
+        <dt>Telefon służbowy</dt><dd class="mono">${p.mob?'+48 '+p.mob:'<span class="muted">nie podano</span>'}</dd>
         <dt>E-mail</dt><dd><a href="#" onclick="return false">${p.mail}</a></dd>
         <dt>Miejsce</dt><dd>${deptById[p.dept].place}</dd>
         ${subs.length?`<dt>Podwładni</dt><dd>${subs.map(s=>`<a href="#" onclick="openPersonById('${s.id}');return false">${s.name}</a>`).join('<br>')}</dd>`:''}
       </dl>
       ${me?`<div style="margin-top:var(--s5);display:flex;flex-direction:column;gap:var(--s2)"><button class="btn btn--second" onclick="editMe()">Zmień swoje dane kontaktowe</button>
-        <div class="caption">Telefon i komórkę zmieniasz sam. Stanowisko, dział i przełożonego zmienia dział kadr, bo od nich zależą uprawnienia w całym Intranecie.</div></div>`
-      :`<div style="margin-top:var(--s5);display:flex;gap:var(--s2)"><button class="btn btn--second" onclick="toast('Połączenie przez telefon wewnętrzny (makieta).')">Zadzwoń</button><button class="btn btn--ghost" onclick="toast('Nowa wiadomość e-mail (makieta).')">Napisz</button></div>`}
+        <div class="caption">Telefon służbowy zmieniasz sam. Stanowisko, dział i przełożonego zmienia dział kadr, bo od nich zależą uprawnienia w całym Intranecie.</div></div>`
+      :`<div style="margin-top:var(--s5);display:flex;gap:var(--s2)"><button class="btn btn--second" onclick="toast('Połączenie na telefon służbowy (makieta).')">Zadzwoń</button><button class="btn btn--ghost" onclick="toast('Nowa wiadomość e-mail (makieta).')">Napisz</button></div>`}
     </div>`;
 }
 function editMe(){
   const p=byId[ME];
   modal(`<div class="card__head">Moje dane kontaktowe</div><div class="card__body">
-    <div class="field"><label>Telefon wewnętrzny</label><input id="ed-ext" value="${p.ext}"></div>
-    <div class="field"><label>Telefon komórkowy</label><input id="ed-mob" value="${p.mob||''}"><div class="help">Widoczny dla wszystkich pracowników zakładu.</div></div>
+    <div class="field"><label>Telefon służbowy (komórkowy)</label><input id="ed-mob" value="${p.mob||''}"><div class="help">Widoczny dla wszystkich pracowników zakładu.</div></div>
     <div class="field"><label>Stanowisko</label><input value="${p.role}" disabled><div class="help">Zmienia dział kadr.</div></div>
     <div style="display:flex;gap:var(--s2);justify-content:flex-end"><button class="btn btn--ghost" onclick="closeModal()">Anuluj</button><button class="btn btn--accent" onclick="saveMe()">Zapisz</button></div></div>`);
 }
-function saveMe(){ const p=byId[ME]; p.ext=document.getElementById('ed-ext').value; p.mob=document.getElementById('ed-mob').value||null; closeModal(); zamknij('t6'); renderDir(); toast('Zapisano (tylko w tej makiecie). Zadanie „Potwierdź swoje dane kontaktowe” zamknięte.'); }
+function saveMe(){ const p=byId[ME]; p.mob=document.getElementById('ed-mob').value||null; closeModal(); zamknij('t6'); renderDir(); toast('Zapisano (tylko w tej makiecie). Zadanie „Potwierdź swoje dane kontaktowe” zamknięte.'); }
 
 /* ---------- Wyszukiwarka ---------- */
 function globalSearch(q){ go('struktura'); dirTab='lista'; document.getElementById('dir-q').value=q; renderDir(); }
@@ -889,10 +887,10 @@ const SCEN=[
   ['3.3','Kliknij <b>Zatwierdź i wyślij</b>.','Komunikat o zatwierdzeniu (w makiecie nic nie wysłano) i powrót do listy z filtrem <b>Na dziś</b>: zostaje <b>1</b> zadanie, „Zmiana dostawcy zablokowana — pantenol D”. <b>Moje</b> spada z <b>8</b> do <b>7</b>, <b>Termin dziś</b> z <b>2</b> do <b>1</b> (najbliższy o 16:00), <b>Zamknięte</b> = 1. Mail do dostawcy idzie dopiero po decyzji człowieka (OOS-05).','','Czy zamówienia powyżej progu kwoty (np. 10 000,00 zł netto) wymagają drugiej akceptacji kierownika? Czy Marta ma móc poprawić ilość w szkicu przed zatwierdzeniem?'],
  ]},
  {t:'Struktura i kontakty', p:[
-  ['4.1','W wyszukiwarce na górnym pasku wpisz <b>magazyn</b> i naciśnij Enter.','Otwiera się <b>Struktura i kontakty</b>, lista zawęża się do działu <b>Magazyn</b>: <b>4</b> osoby, kierownik Andrzej Pietrzak (wewn. 700). Szukanie działa po imieniu, stanowisku, dziale, numerze i mailu.','','Wyszukiwarka zapowiada też zadania („Szukaj osoby, działu, zadania…”), a w makiecie szuka tylko ludzi. Czy w pierwszej wersji ma przeszukiwać zadania i dokumenty?'],
+  ['4.1','W wyszukiwarce na górnym pasku wpisz <b>magazyn</b> i naciśnij Enter.','Otwiera się <b>Struktura i kontakty</b>, lista zawęża się do działu <b>Magazyn</b>: <b>4</b> osoby, kierownik Andrzej Pietrzak (tel. +48 600 100 700). Osoby znajdziesz po imieniu i nazwisku, stanowisku, dziale, mailu i telefonie służbowym. W Intranecie ta sama wyszukiwarka znajdzie też <b>zadania</b> po tytule i numerze oraz <b>załączniki</b> po nazwie pliku i rodzaju dokumentu, zawsze tylko te, do których masz dostęp; makieta pokazuje same osoby.','',''],
   ['4.2','Kliknij zakładkę <b>Schemat</b>.','Na górze <b>Zakład Mińsk Mazowiecki</b>, Tomasz Zieliński, <b>28 osób</b>. Pod nim trzy piony: <b>Produkcja i łańcuch dostaw 17 os.</b>, <b>Jakość i rozwój 7 os.</b>, <b>Wsparcie 4 os.</b> (razem 28).','schemat','Czy podział na trzy piony odpowiada temu, jak Canexpol opisuje zakład, czy schemat ma iść prosto od dyrektora do działów?'],
-  ['4.3','Na schemacie kliknij dział <b>Zaopatrzenie</b>.','<b>Widok działu</b>: kierownik <b>Grzegorz Wójcik</b>, podlega Tomaszowi Zielińskiemu, liczba osób <b>3</b>, telefon działu <b>wewn. 600</b>. Na liście Marta ma oznaczenie <b>To Ty</b>.','dzial:zaop',''],
-  ['4.4','Kliknij swoje nazwisko, potem <b>Zmień swoje dane kontaktowe</b>, zmień <b>Telefon wewnętrzny</b> z 611 na <b>615</b> i kliknij <b>Zapisz</b>.','Karta pokazuje <b>wewn. 615</b>. Pole <b>Stanowisko</b> było zablokowane, bo zmienia je dział kadr. Zadanie „Potwierdź swoje dane kontaktowe” zamyka się samo: <b>Moje</b> z <b>7</b> do <b>6</b>, <b>Zamknięte</b> z <b>1</b> do <b>2</b>.','struktura:p-szymanska','Kto w Canexpol utrzymuje dane struktury (kadry czy IT) i skąd bierzemy je na start: eksport z systemu kadrowego czy arkusz?'],
+  ['4.3','Na schemacie kliknij dział <b>Zaopatrzenie</b>.','<b>Widok działu</b>: kierownik <b>Grzegorz Wójcik</b>, podlega Tomaszowi Zielińskiemu, liczba osób <b>3</b>, telefon kierownika <b>+48 600 100 600</b>. Na liście Marta ma oznaczenie <b>To Ty</b>.','dzial:zaop',''],
+  ['4.4','Kliknij swoje nazwisko, potem <b>Zmień swoje dane kontaktowe</b>, zmień <b>Telefon służbowy</b> z 600 100 611 na <b>600 100 615</b> i kliknij <b>Zapisz</b>.','Karta pokazuje <b>+48 600 100 615</b>. Pole <b>Stanowisko</b> było zablokowane, bo zmienia je dział kadr. Zadanie „Potwierdź swoje dane kontaktowe” zamyka się samo: <b>Moje</b> z <b>7</b> do <b>6</b>, <b>Zamknięte</b> z <b>1</b> do <b>2</b>.','struktura:p-szymanska','Kto w Canexpol utrzymuje dane struktury (kadry czy IT) i skąd bierzemy je na start: eksport z systemu kadrowego czy arkusz?'],
  ]},
  {t:'Aplikacje', p:[
   ['5.1','W menu kliknij <b>Aplikacje</b>.','<b>5</b> aplikacji: <b>Struktura i kontakty</b> i <b>KJPG</b> (Działa) oraz <b>Zamówienia Surowców</b>, <b>Kontrola Jakości</b> i <b>Ewidencje</b> (W przygotowaniu), a obok pole <b>Miejsce na kolejną aplikację</b>. Każda działa w tej samej powłoce, z jednym logowaniem.','aplikacje',''],
@@ -904,7 +902,7 @@ const SCEN=[
  {t:'Planowane kolejne obszary', o:'Tych ekranów w makiecie jeszcze nie ma. Pokazujemy tylko miejsce i zbieramy decyzje.', p:[
   ['6.1','Na kaflach w <b>Aplikacjach</b> zobacz napis pod statusem: <b>Masz dostęp</b> albo <b>Wejście po uruchomieniu</b>.','W makiecie jest jedna rola: specjalista ds. zamówień. W etapie 2 dostęp do każdej aplikacji wynika z roli (US-26), a napis na kaflu mówi, czy możesz wejść.','aplikacje','Jakie role na start: pracownik, specjalista ds. zamówień, kierownik, administrator? Kto nadaje role?'],
   ['6.2','W menu <b>Konto</b> sprawdź, że nie ma pozycji administracji.','Etap 2: <b>panel administratora</b> (dodawanie aplikacji do katalogu, US-21) i <b>dziennik aktywności</b> (US-27), w którym zapisuje się m.in. decyzja z kroku 3.3: kto, kiedy i co zatwierdził.','pulpit','Kto po stronie Canexpol administruje Intranetem? Czy dziennik zapisuje tylko decyzje o skutku poza firmą, czy też każde logowanie?'],
-  ['6.3','W <b>Zadaniach</b> kliknij filtr <b>Zamknięte</b>.','<b>2</b> zamknięte zadania: szkic zamówienia z kroku 3.3 i przegląd danych kontaktowych z kroku 4.4. Przegląd co 6 miesięcy to przykład <b>zadania cyklicznego</b> (US-25): w etapie 2 następny pojawi się sam po 6 miesiącach.','zadania:zamkniete','Jakie zadania cykliczne mają być na start (np. przegląd kontaktów, przegląd certyfikatów dostawców)?'],
+  ['6.3','W <b>Zadaniach</b> kliknij filtr <b>Zamknięte</b>.','<b>2</b> zamknięte zadania: szkic zamówienia z kroku 3.3 i przegląd danych kontaktowych z kroku 4.4. Zamknięte zadania widać tu przez <b>3 miesiące</b>, potem trafiają do archiwum, z którego przywraca je administrator; ślad decyzji zostaje w dzienniku audytu. Zadań cyklicznych na start nie ma: gdy będą potrzebne, zakłada je aplikacja, której dotyczą.','zadania:zamkniete',''],
  ]},
 ];
 const SC_WNIOSKI=`<ul>
@@ -914,6 +912,8 @@ const SC_WNIOSKI=`<ul>
 <li><b>Struktura z jednego źródła:</b> 28 osób w 11 działach i 3 pionach, trzy widoki tych samych danych; swój telefon zmienia pracownik, stanowisko dział kadr.</li>
 <li><b>Miejsce na aplikacje:</b> 2 działają, 3 w przygotowaniu, kolejne dochodzą do tej samej powłoki bez nowego logowania.</li>
 <li><b>Rozstrzygnięte (ZAD-011):</b> role operacyjne logują się hasłem, kod z telefonu tylko dla administratorów i przy każdym logowaniu, SSO w kolejnym etapie.</li>
+<li><b>Rozstrzygnięte (ZAD-015):</b> wyszukiwarka w pierwszej wersji znajduje osoby, zadania po tytule i numerze oraz załączniki po nazwie i rodzaju dokumentu, zawsze w granicach uprawnień; bez szukania w treści dokumentów. Numerów wewnętrznych nie ma, kontakt to telefon służbowy.</li>
+<li><b>Rozstrzygnięte (ZAD-016):</b> zamknięte zadania widać 3 miesiące, potem archiwum u administratora; zadania cykliczne zakłada aplikacja, której dotyczą, na start żadnych.</li>
 <li><b>Do decyzji:</b> wskaźniki roli (US-23), role na start (US-26), administrator i dziennik (US-21, US-27), źródło danych kadrowych, próg drugiej akceptacji zamówień.</li>
 </ul>`;
 const SC=[...SCEN.flatMap((g,gi)=>g.p.map((p,pi)=>({gi,pi,id:p[0],dz:p[1],ow:p[2],go:p[3],us:p[4]}))),{gi:SCEN.length,id:'wnioski'}];

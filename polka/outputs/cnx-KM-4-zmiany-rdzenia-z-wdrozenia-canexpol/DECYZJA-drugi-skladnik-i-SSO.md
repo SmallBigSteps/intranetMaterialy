@@ -32,7 +32,7 @@ Zadanie ZAD-011 (KM-4 Zmiany rdzenia z wdrożenia Canexpol). Decyzja PM Pawła M
 ## Skutki
 
 - **Rdzeń Intranetu: bez zmian.** Obecne zachowanie (kod na roli, przy każdym logowaniu, kody zapasowe, sesja 12 h) odpowiada decyzji. Brak zadania kodu w KM-4.
-- **Makieta** (`outputs/KM-1-makieta-html/intranet-canexpol-makieta.html`) poprawiona 03.12.2026: Marta loguje się hasłem, krok z kodem pokazany jako wariant administratora, bez pola „Zapamiętaj to urządzenie”, scenariusz 1.1–1.2 i wnioski zaktualizowane.
+- **Makieta** (`outputs/cnx-KM-1-makieta-html/intranet-canexpol-makieta.html`) poprawiona 03.12.2026: Marta loguje się hasłem, krok z kodem pokazany jako wariant administratora, bez pola „Zapamiętaj to urządzenie”, scenariusz 1.1–1.2 i wnioski zaktualizowane.
 - **Architektura wdrożenia** (intranetwdrozeniecanexpol, `ARCHITECTURE.md`): sekcje 8, 10 i 13 zaktualizowane o tę decyzję.
 
 ## Na później

@@ -121,7 +121,7 @@ Te pliki porządkuje instancja, która je dodała. Na półce intranet otwarte u
 
 Wynik zadania trafia do folderu kamienia tej instancji: najpierw do folderu o dokładnej nazwie kamienia, potem do folderu o tym samym kodzie.
 Foldery z plikami innej instancji są pomijane. Materiały wspólne mają foldery kamieni FEBO o tych samych kodach (KM-3, KM-4), a wyniki Canexpolu trafiały do nich.
-Cztery pliki Canexpolu przeniesione do `outputs/KM-3-kontrola-jakosci-z-ppwr-w-intranecie/` i `outputs/KM-4-zmiany-rdzenia-z-wdrozenia-canexpol/`; foldery FEBO bez zmian.
+Cztery pliki Canexpolu przeniesione do `outputs/cnx-KM-3-kontrola-jakosci-z-ppwr-w-intranecie/` i `outputs/cnx-KM-4-zmiany-rdzenia-z-wdrozenia-canexpol/`; foldery FEBO bez zmian.
 
 Paczka 2.22.2 zastąpiona przez `pmo-2.22.3.tar.gz`.
 
@@ -133,7 +133,7 @@ choć to plik Canexpolu o zupełnie innej treści (reguły Zamówień Surowców)
 
 Folder `outputs/bez-kamienia/` jest wspólny dla obu instancji, bo nie należy do żadnego kamienia. Leżały w nim dwa pliki Canexpolu:
 ZAD-001 dostał kamień KM-2 (zasada: każde zadanie ma kamień), a ZAD-005 już go miał. Oba pliki przeniesione do
-`outputs/KM-2-fundament-wdrozenia-gotowy/` (`lista-uzupelniajaca-intranet.md`, `skrocone-nazwy-intranet.md`), więc w `bez-kamienia/` zostają same pliki FEBO.
+`outputs/cnx-KM-2-fundament-wdrozenia-gotowy/` (`lista-uzupelniajaca-intranet.md`, `skrocone-nazwy-intranet.md`), więc w `bez-kamienia/` zostają same pliki FEBO.
 Przeniesienie pójdzie do materiałów wspólnych w PR z gałęzi `materialy/canexpol` (2 usunięcia z `bez-kamienia/`).
 
 Paczka: `pmo-2.22.3.tar.gz` (obejmuje 2.22.1 i 2.22.2, zastępuje `pmo-2.22.0.tar.gz` przy instalacji w FEBO). Migracji brak.
