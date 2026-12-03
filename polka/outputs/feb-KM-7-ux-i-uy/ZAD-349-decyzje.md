@@ -11,7 +11,7 @@ slowa: odbiór wyglądu, ZAD-308, marka, tryb ciemny, panel boczny, kierownik dz
 
 # ZAD-349 — decyzje po raporcie odbioru wyglądu ZAD-308
 
-Data: 30.11.2026. Decyduje: Paweł Mazek. Podstawa: `ZAD-308-odbior-wygladu-raport.md` (outputs/KM-7-ux-i-uy).
+Data: 30.11.2026. Decyduje: Paweł Mazek. Podstawa: `ZAD-308-odbior-wygladu-raport.md` (outputs/feb-KM-7-ux-i-uy).
 
 ## 1. Usterki U1–U9 i dymek powiadomień
 
