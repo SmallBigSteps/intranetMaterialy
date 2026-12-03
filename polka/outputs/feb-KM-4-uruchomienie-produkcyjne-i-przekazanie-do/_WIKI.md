@@ -1,4 +1,4 @@
-# KM-4-uruchomienie-produkcyjne-i-przekazanie-do
+# feb-KM-4-uruchomienie-produkcyjne-i-przekazanie-do
 
 Wyniki kamienia KM-4 „Uruchomienie produkcyjne i przekazanie do utrzymania” (31.03.2027).
 
@@ -6,6 +6,7 @@ Wyniki kamienia KM-4 „Uruchomienie produkcyjne i przekazanie do utrzymania” 
 | Plik | Co zawiera | Zadanie | Rozmowa | Data | Status |
 |---|---|---|---|---|---|
 | [ZAD-046-kod.md](ZAD-046-kod.md) | Notka zadania kodu ZAD-046: https://github.com/SmallBigSteps/intranet/pull/247 | ZAD-046 | zad046ModulPlikow | 13.11.2026 | do akceptacji |
+| [ZAD-083-kod.md](ZAD-083-kod.md) | Notka zadania kodu ZAD-083: https://github.com/SmallBigSteps/intranetFebo/pull/new/zad-083-zadania | ZAD-083 | ZAD-083 P1: Frontend — typy odpowiedzi serwera pisane ręcznie, a opi | 30.10.2026 | do akceptacji |
 | [ZAD-231-kod.md](ZAD-231-kod.md) | Notka zadania kodu ZAD-231: https://github.com/SmallBigSteps/intranetFebo/commit/7436bc6130d04128854499ce2b3d3a15004025c3 | ZAD-231 | ZAD-231 Archiwum audytu partiami | 02.11.2026 | do akceptacji |
 | [ZAD-236-kod.md](ZAD-236-kod.md) | Notka zadania kodu ZAD-236: https://github.com/SmallBigSteps/intranetFebo/pull/224 | ZAD-236 | ZAD-236 Typy odpowiedzi: Struktura i kontakty | 02.11.2026 | do akceptacji |
 | [ZAD-237-kod.md](ZAD-237-kod.md) | Notka zadania kodu ZAD-237: https://github.com/SmallBigSteps/intranetFebo/pull/new/zad-237-male | ZAD-237 | ZAD-237 Typy odpowiedzi: pozostałe moduły | 02.11.2026 | do akceptacji |

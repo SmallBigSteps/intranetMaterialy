@@ -1,4 +1,4 @@
-# bez-kamienia
+# feb-bez-kamienia
 
 Wyniki zadań bez kamienia milowego.
 
@@ -6,6 +6,18 @@ Wyniki zadań bez kamienia milowego.
 | Plik | Co zawiera | Zadanie | Rozmowa | Data | Status |
 |---|---|---|---|---|---|
 | [2-tester.md](2-tester.md) | Raport testera ZAD-100: opiekun bez drugiego składnika nie ma dostępu do kolejki; werdykt PRZECHODZI | ZAD-223 | ZAD-100 P1: Panel kolejki zadań w tle — opiekun aplikacji (rola *.ma · Tester | 29.10.2026 | do akceptacji |
+| [Audyt-kodu-Intranetu-raport-ZAD-038.docx](Audyt-kodu-Intranetu-raport-ZAD-038.docx) | Raport audytu kodu Intranetu pod kątem długu z generowania AI. | ZAD-038 | zad038AudytKodu | 16.10.2026 | do akceptacji |
+| [Audyt-kodu-Intranetu-zalaczniki-ZAD-038.docx](Audyt-kodu-Intranetu-zalaczniki-ZAD-038.docx) | Załączniki techniczne do raportu audytu kodu ZAD-038. | ZAD-038 | zad038AudytKodu | 16.10.2026 | do akceptacji |
+| [Raport-przeniesienia-intranet20-ZAD-174.md](Raport-przeniesienia-intranet20-ZAD-174.md) | Raport przeniesienia projektu intranet2.0 do modułu PMO: co trafiło na półki, co zostało w rozmowach i dlaczego, wyjaśnienie uwag kontroli, otwarte sprawy dla PM. | ZAD-174 | ZAD-174 Przeniesienie projektu do modułu PMO (półka, wiki, instrukcj | 16.10.2026 | do akceptacji |
+| [ZAD-081-kod.md](ZAD-081-kod.md) | Notka zadania kodu ZAD-081: https://github.com/SmallBigSteps/intranetFebo/compare/main...zad-081-kalendarz-bez-koloru?expand=1 | ZAD-081 | ZAD-081 P1: Struktura i kontakty — kalendarz obecności pokazuje „w b | 28.10.2026 | do akceptacji |
+| [ZAD-084-kod.md](ZAD-084-kod.md) | Notka zadania kodu ZAD-084: https://github.com/SmallBigSteps/intranetFebo/commit/9313dcd33fa393ac0b6fca319ce06119fcbaed58 | ZAD-084 | ZAD-084 P1: Zadania i Standardy — przejście z jednej procedury lub z | 28.10.2026 | do akceptacji |
+| [ZAD-088-kod.md](ZAD-088-kod.md) | Notka zadania kodu ZAD-088: https://github.com/SmallBigSteps/intranetFebo/pull/203 | ZAD-088 | ZAD-088 P1: Standardy — gdy przełożony autora ma nieaktywne konto (n | 28.10.2026 | do akceptacji |
+| [ZAD-090-kod.md](ZAD-090-kod.md) | Notka zadania kodu ZAD-090: https://github.com/SmallBigSteps/intranetFebo/pull/204 | ZAD-090 | ZAD-090 P1: Standardy — nowy pracownik po aktywacji konta nie dostaj | 28.10.2026 | do akceptacji |
+| [ZAD-091-kod.md](ZAD-091-kod.md) | Notka zadania kodu ZAD-091: https://github.com/SmallBigSteps/intranetFebo/pull/202 | ZAD-091 | ZAD-091 P1: Powiadomienia o terminach — godzinny przegląd terminów d | 28.10.2026 | do akceptacji |
+| [ZAD-092-kod.md](ZAD-092-kod.md) | Notka zadania kodu ZAD-092: https://github.com/SmallBigSteps/intranetFebo/pull/206 | ZAD-092 | ZAD-092 P1: Standardy — prośba do asystenta (tam, gdzie asystent jes | 29.10.2026 | do akceptacji |
+| [ZAD-093-kod.md](ZAD-093-kod.md) | Notka zadania kodu ZAD-093: https://github.com/SmallBigSteps/intranetFebo/pull/208 | ZAD-093 | ZAD-093 P1: Konta — maile aktywacyjne przy imporcie pracowników wych | 29.10.2026 | do akceptacji |
+| [ZAD-194-raport-testera.md](ZAD-194-raport-testera.md) | Raport testera: niezależne sprawdzenie poprawki ZAD-088 (opiekun widzi tekst wersji) — bramki, migracja 0008, scenariusze widoczności, teksty powodu; 0 błędów blokujących, 3 uwagi. | ZAD-194 | ZAD-088 P1: Standardy — gdy przełożony autora ma nieaktywne konto (n · Tester | 28.10.2026 | do akceptacji |
+| [ZAD-208-kod.md](ZAD-208-kod.md) | Notka zadania kodu ZAD-208: https://github.com/SmallBigSteps/intranetFebo/compare/main...zad-194-testy-zad088 | ZAD-208 | ZAD-088 P1: Standardy — gdy przełożony autora ma nieaktywne konto (n · Tester | 29.10.2026 | do akceptacji |
 | [ZAD-217-kod.md](ZAD-217-kod.md) | Notka zadania kodu ZAD-217: https://github.com/SmallBigSteps/intranetFebo/commit/65c6f1b7263996919bfc123d878547aa8fd49d37 | ZAD-217 | ZAD-217 Własna kolejność aplikacji w panelu | 12.11.2026 | do akceptacji |
 | [ZAD-221-kod.md](ZAD-221-kod.md) | Notka zadania kodu ZAD-221: https://github.com/SmallBigSteps/intranetFebo/compare/main...zad-096-porzucone-uruchomienia?expand=1 | ZAD-221 | ZAD-096 P1: Kolejka — zabicie obsługi kolejki (brak pamięci, restart · Programista | 29.10.2026 | do akceptacji |
 | [ZAD-225-odbior-nocnych-zadan.md](ZAD-225-odbior-nocnych-zadan.md) | Odbiór testerski na dev pięciu nocnych zadań kont i audytu (ZAD-097): 7 punktów OK, 8 uwag bez blokerów, werdykt do PR. | ZAD-225 | ZAD-097 P1: Konta i audyt — pięć nocnych zadań z kontraktu etapu 1 n · Tester | 29.10.2026 | do akceptacji |

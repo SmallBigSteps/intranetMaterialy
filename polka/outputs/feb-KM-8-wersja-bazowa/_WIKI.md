@@ -1,4 +1,4 @@
-# KM-8-wersja-bazowa
+# feb-KM-8-wersja-bazowa
 
 Wyniki kamienia KM-8 „Wersja bazowa” (04.12.2026).
 
