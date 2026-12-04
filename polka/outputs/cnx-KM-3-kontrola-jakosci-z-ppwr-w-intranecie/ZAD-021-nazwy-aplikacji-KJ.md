@@ -29,7 +29,7 @@ Decyzja PM (Paweł Mazek), 02.12.2026. Zastępuje nazwę kafla „KJ 2.0 Domi”
 
 ## Co zmieniono
 
-- Makieta Intranetu (`outputs/KM-1-makieta-html/intranet-canexpol-makieta.html`):
+- Makieta Intranetu (`outputs/cnx-KM-1-makieta-html/intranet-canexpol-makieta.html`):
   - kafel i menu „KJ 2.0 Domi” → „Kontrola Jakości”;
   - nowe kafle i pozycje menu „Ewidencje” (w przygotowaniu) i „KJPG” (działa, przycisk „Otwórz w nowej karcie”);
   - scenariusz: krok 5.1 liczy 5 aplikacji, nowe kroki 5.4 (Ewidencje) i 5.5 (KJPG), razem 21 kroków i wnioski.
