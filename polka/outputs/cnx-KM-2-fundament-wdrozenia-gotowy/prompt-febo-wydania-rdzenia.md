@@ -4,12 +4,16 @@ rodzaj: wynik
 zadanie: ZAD-025
 kamien: KM-2 Fundament wdrożenia gotowy
 rozmowa: zad025PlanWersjiRdzenia
-zmiana: 03.12.2026, zad025PlanWersjiRdzenia
+zmiana: 04.12.2026, zad025PlanWersjiRdzenia (adnotacja: wykonane)
 status: do akceptacji
 slowa: prompt, FEBO, intranet2.0, wydanie, tag, changelog, szablon PR, deploy, rdzen.wersja
 instancja: canexpol
 -->
 # Polecenie dla rozmowy intranet2.0 (portal FEBO)
+
+> **Wykonane 03.12.2026** przez intranet2.0 w ZAD-368 (PR #315 i #316). PM zmienił przy tym format tagu pakietu
+> na `vRRRR-MM-DD.n` i listę niewydanych zmian na pliki `changelog/<gałąź>.md`. Obowiązujący opis: `docs/wydania.md`
+> w repozytorium rdzenia i `plan-wersji-rdzenia.md` obok. Polecenia nie wklejać ponownie.
 
 Do wklejenia w nowej rozmowie zadania w projekcie intranet2.0. Wszystko poniżej linii to treść polecenia.
 
