@@ -1,12 +1,12 @@
 <!--
-opis: Plan wersji rdzenia Intranet: wersja rdzenia oddzielona od wersji wdrożenia, vX.Y.Z, kryteria i przebieg wydania, lista zmian, wsparcie 30 dni, styk z wdrożeniem Canexpol.
+opis: Plan wersji rdzenia dopasowany do wprowadzenia w rdzeniu (intranet2.0 ZAD-368): tag pakietu vRRRR-MM-DD.n, changelog/, przebieg z docs/wydania.md, v1.0.0 do nadania.
 rodzaj: wynik
 zadanie: ZAD-025
 kamien: KM-2 Fundament wdrożenia gotowy
 rozmowa: zad025PlanWersjiRdzenia
-zmiana: 03.12.2026, zad025PlanWersjiRdzenia
+zmiana: 04.12.2026, zad025PlanWersjiRdzenia
 status: do akceptacji
-slowa: wersja, wydanie, tag, rdzeń, changelog, lista zmian, semver, przypięcie, aktualizacja, wycofanie, FEBO, intranet2.0
+slowa: wersja, wydanie, tag, tag pakietu, rdzeń, changelog, rdzen.wersja, lista zmian, semver, przypięcie, aktualizacja, wycofanie, FEBO, intranet2.0
 instancja: canexpol
 -->
 # Plan wersji rdzenia Intranet
@@ -14,6 +14,11 @@ instancja: canexpol
 Rdzeń Intranet (`SmallBigSteps/intranet`) jest wspólny dla FEBO i Canexpolu. Na `main` trafia około 130 PR
 miesięcznie, a repozytorium nie ma ani jednego tagu. Plan ustala, jak rdzeń dostaje numerowane wydania
 i jak wdrożenia świadomie je przyjmują. Wszystkie decyzje podjął Paweł Mazek (PM) 02–03.12.2026.
+
+**Stan na 04.12.2026:** plan jest wprowadzony do rdzenia (intranet2.0 ZAD-368, PR #315 i #316, scalone 03.12.2026).
+Obowiązujący opis procesu leży w repozytorium: `docs/wydania.md` (wersja 1.1). Przy wprowadzaniu PM zmienił dwie rzeczy
+i ten plan jest do nich dopasowany: tag pakietu ma postać `vRRRR-MM-DD.n` (sekcja 3), a niewydane zmiany leżą
+jako osobne pliki w katalogu `changelog/` zamiast sekcji „Niewydane” (sekcja 6). Przy rozbieżności rozstrzyga `docs/wydania.md`.
 
 ## 1. Zakres
 
@@ -24,7 +29,7 @@ i jak wdrożenia świadomie je przyjmują. Wszystkie decyzje podjął Paweł Maz
 | wsparcie starszych linii | procedura aktualizacji test i prod: intranetWdrozenieCanexpol ZAD-014 |
 | zmiany w rdzeniu potrzebne do oddzielenia wersji | |
 
-Wytyczne dla intranet2.0 (ZAD-026) dostają gotowe polecenie: `prompt-febo-wydania-rdzenia.md`.
+Wytyczne dla intranet2.0 (ZAD-026) dostały polecenie `prompt-febo-wydania-rdzenia.md`; intranet2.0 wykonało je w ZAD-368 (sekcja 8).
 
 ## 2. Stan wyjściowy (03.12.2026)
 
@@ -36,12 +41,15 @@ Wytyczne dla intranet2.0 (ZAD-026) dostają gotowe polecenie: `prompt-febo-wydan
 - `deploy/wycofaj.sh` wraca do poprzedniego tagu: cofa obrazy, nie cofa bazy.
 - Dev Canexpol (lab) stoi na `main` z 01.12.2026 (`000bb2f`), bez pakietu wdrożenia.
 
+Po wprowadzeniu (04.12.2026): szablon opisu PR, `CHANGELOG.md`, katalog `changelog/`, `docs/wydania.md` i skrypty
+pod tag pakietu są na `main` (`b6ffd49`). Tagów rdzenia nadal 0: pierwsze wydanie `v1.0.0` czeka (sekcja 11).
+
 ## 3. Zasada główna: wersja rdzenia to nie wersja wdrożenia
 
 | Tag | Gdzie | Co oznacza |
 |---|---|---|
 | `vX.Y.Z` | `SmallBigSteps/intranet` | tylko rdzeń; wspólny dla wszystkich wdrożeń |
-| `vX.Y.Z` | repozytorium pakietu wdrożenia (np. `canexpol/intranetWdrozenieCanexpolDev`) | to, co działa u firmy: rdzeń z pliku `rdzen.wersja` + pakiet + aplikacje |
+| `vRRRR-MM-DD.n` | repozytorium pakietu wdrożenia (np. `canexpol/intranetWdrozenieCanexpolDev`) | to, co działa u firmy: rdzeń z pliku `rdzen.wersja` + pakiet + aplikacje; np. `v2026-12-03.1`, drugi tego dnia `.2` |
 
 Każde wdrożenie wskazuje swoją wersję rdzenia w pliku `rdzen.wersja` w katalogu głównym repozytorium pakietu:
 
@@ -50,8 +58,12 @@ tag=v1.0.0
 commit=<pełny skrót commita, 40 znaków>
 ```
 
-Budowanie sprawdza, że tag rdzenia wskazuje ten commit i leży na `main`; przy niezgodności się zatrzymuje.
-Skrypty `deploy/` rdzenia przyjmują od tej zmiany **tag pakietu wdrożenia**, nie tag rdzenia (sekcja 8).
+Inny kształt tagu pakietu niż `vX.Y.Z` sprawia, że nie da się go pomylić z tagiem rdzenia.
+`deploy/wdroz.sh <env> <tag pakietu>` stawia pakiet na tagu (tag musi leżeć na `main` repozytorium wdrożenia),
+czyta `rdzen.wersja`, sprawdza, że tag rdzenia wskazuje ten commit i leży na `main` albo na gałęzi `wydanie/X.x`,
+i dopiero wtedy buduje; przy niezgodności się zatrzymuje. Tag pakietu jest też tagiem obrazów. Środowisko bez pakietu
+(czysta powłoka) wdraża się tagiem rdzenia. Aplikacje z osobnych repozytoriów nadal przychodzą z najnowszego `main`;
+pakiet przypina tylko rdzeń.
 
 ## 4. Numeracja
 
@@ -102,51 +114,45 @@ Canexpolu (ZAD-027) i rodzajem zmiany. Obowiązuje każdy PR, z obu stron:
 ## Jak sprawdzić
 ```
 
+**Niewydane zmiany:** każdy PR dodaje jeden plik `changelog/<gałąź>.md` (`/` w nazwie gałęzi zamienione na `-`):
+linia `rodzaj: łamiąca|funkcja|poprawka`, jedno zdanie z zadaniem (`canexpol ZAD-xxx`), a przy zmianie łamiącej linia
+`wdrożenie:` z tym, co musi zrobić wdrożenie. Numeru PR się nie wpisuje (dopisuje go rozmowa wydania). Format: `changelog/README.md`.
+
 **`CHANGELOG.md`** w katalogu głównym rdzenia, po polsku:
 
-- na górze sekcja **„Niewydane”**: każdy PR dopisuje w niej jedną linię w swojej grupie, z numerem PR;
 - jedna sekcja na wydanie: `## v1.2.0 · DD.MM.RRRR`, w trzech grupach:
   „Zmiany łamiące” (każda z instrukcją dla wdrożeń), „Nowe funkcje”, „Poprawki”;
 - ta sama treść trafia do opisu wydania na GitHubie (Release).
 
-Konflikty w „Niewydane” przy scalaniu rozwiązuje autor gałęzi, scalając `origin/main` do swojej gałęzi
-(tak jak w zasadach PR, ZAD-027).
+Osobny plik na PR zamiast wspólnej sekcji „Niewydane” (zmiana PM z 03.12.2026): równoległe PR nie mają konfliktu
+w jednym miejscu pliku, a numeru PR nie trzeba znać w chwili pisania. CI na razie nie sprawdza ani sekcji „Wpływ
+na wdrożenia”, ani pliku w `changelog/`; pilnuje ich przegląd PR i rozmowa wydania.
 
 ## 7. Przebieg wydania
 
 | Krok | Co | Kto |
 |---|---|---|
-| 1 | Sprawdzenie kryterium (sekcja 5) i numeru: rodzaje zmian w „Niewydane” od ostatniego tagu | rozmowa strony, która potrzebuje wydania |
-| 2 | Porównanie „Niewydane” z opisami PR scalonymi od ostatniego tagu; brakujące pozycje dopisane | rozmowa |
-| 3 | Gałąź `wydanie/vX.Y.Z` od najnowszego `main`: „Niewydane” przeniesione pod numer i datę, pusta sekcja „Niewydane” na nowo; `make check` zielony | rozmowa |
-| 4 | Link do PR i gotowy opis (sekcja wydania z listy zmian) | rozmowa podaje Pawłowi |
-| 5 | Założenie i scalenie PR | Paweł Mazek |
-| 6 | Tag `vX.Y.Z` na commicie scalenia i wysłanie tagu | Paweł Mazek (człowiek) |
-| 7 | Release na GitHubie z sekcją listy zmian | Paweł Mazek albo automat po tagu |
+| 1 | Kryterium (sekcja 5), `git fetch --tags` i numer z rodzajów w `changelog/` (łamiąca → X, funkcja → Y, inaczej Z) | rozmowa strony, która potrzebuje wydania |
+| 2 | Gałąź `wydanie/vX.Y.Z` od `main`: pliki z `changelog/` złożone w sekcję `## vX.Y.Z — DD.MM.RRRR` w `CHANGELOG.md`, numery PR dopisane, przeniesione pliki usunięte | rozmowa |
+| 3 | Porównanie sekcji z PR scalonymi od ostatniego tagu; brakujące lub niezgodne pozycje poprawione | rozmowa |
+| 4 | `make check` zielony, gałąź wysłana, link do PR i gotowy opis | rozmowa podaje Pawłowi |
+| 5 | Założenie i scalenie PR wydania | Paweł Mazek |
+| 6 | Tag `vX.Y.Z` na commicie scalenia w `main`; Release z sekcji `CHANGELOG.md` zakłada `release.yml` (bez sekcji zatrzymuje się z nazwaną przyczyną) | człowiek |
+| 7 | Każde wdrożenie u siebie: nowy `rdzen.wersja`, zmiany łamiące według instrukcji, nowy tag pakietu, `deploy/wdroz.sh test <tag pakietu>` | wdrożenia |
 
-Rozmowy nie zakładają PR, nie scalają i **nie wysyłają tagów**: tag `v*` uruchamia automat wydania z akceptacją
-produkcyjną.
+Rozmowy nie zakładają PR, nie scalają i **nie wysyłają tagów**. Tag rdzenia nie buduje już obrazu żadnej firmy.
 
-## 8. Zmiany w rdzeniu potrzebne do oddzielenia wersji
+## 8. Zmiany w rdzeniu (zrobione 03.12.2026)
 
-Do zrobienia przez intranet2.0 (polecenie w `prompt-febo-wydania-rdzenia.md`, dwa PR):
+Wprowadziło je intranet2.0 w ZAD-368 według polecenia `prompt-febo-wydania-rdzenia.md`:
 
-**PR 1 — proces wydań:** szablon opisu PR, `CHANGELOG.md` z „Niewydane”, `docs/wydania.md` (ten plan w wersji
-dla repozytorium), wpis w `00-INDEKS.md`, zasada dla agentów w `CLAUDE.md` rdzenia (każdy PR wypełnia
-„Wpływ na wdrożenia” i dopisuje linię w „Niewydane”).
+| PR | Co weszło |
+|---|---|
+| #315 proces wydań | szablon opisu PR, `CHANGELOG.md`, katalog `changelog/` z opisem formatu, `docs/wydania.md`, wpis w `00-INDEKS.md`, zasada dla agentów w `CLAUDE.md` rdzenia |
+| #316 tag pakietu | `deploy/wdroz.sh` i `wycofaj.sh` na tagu pakietu z odczytem `rdzen.wersja`; zapis wersji podaje też rdzeń; `release.yml` zakłada Release rdzenia i nie buduje obrazu firmy; instrukcje wdrożenia i testy skryptów (`tools/tests/test_deploy_versions.py`) |
 
-**PR 2 — skrypty pod tag pakietu wdrożenia:**
-
-- `deploy/wdroz.sh <test|prod> <tag-pakietu>`: przełącza kopię pakietu na tag, czyta `rdzen.wersja`, przełącza
-  kopię rdzenia na wskazany tag i sprawdza commit oraz to, że tag leży na `main`; obrazy dostają tag pakietu;
-- `deploy/wycofaj.sh` wraca do poprzedniego tagu pakietu (bez zmiany zasady: cofa obrazy, nie bazę);
-- `release.yml`: tag rdzenia nie buduje już obrazu z pakietem FEBO; budowanie obrazu firmy przechodzi
-  do repozytorium jej pakietu (FEBO: `febo-intranet-wdrozenie` z własnym `rdzen.wersja`);
-- `docs/wdrozenie-test-prod.md`: krok 5 („wersja do wdrożenia”) opisuje tag pakietu; „nowa wersja aplikacji
-  = nowy tag pakietu”.
-
-PR 2 zmienia ścieżkę produkcyjną FEBO, więc wymaga oceny „bez uwag” od obu stron i wejścia na test FEBO
-przed scaleniem kolejnego wydania produkcyjnego.
+Zostało po stronie każdej firmy: plik `rdzen.wersja` i pierwszy tag pakietu w jej repozytorium wdrożenia oraz, jeśli
+firma chce, automat budujący obraz po tagu pakietu (do tego czasu obraz buduje `deploy/wdroz.sh test`).
 
 ## 9. Starsze wydania
 
@@ -163,7 +169,7 @@ Strona wdrożenia realizuje to w projekcie intranetWdrozenieCanexpol:
 | Temat | Zasada | Zadanie |
 |---|---|---|
 | przypięcie | `rdzen.wersja` w pakiecie; dev na lab też na tej wersji, nie na `main` | ZAD-013 |
-| wersja wdrożenia | tag `vX.Y.Z` pakietu; X przy X rdzenia albo zmianie wymagającej działań na serwerze, Y nowy rdzeń, aplikacja albo funkcja pakietu, Z poprawki | ZAD-013 |
+| wersja wdrożenia | tag pakietu `vRRRR-MM-DD.n`; każda nowa wersja u firmy (nowy rdzeń, aplikacja albo zmiana pakietu) to nowy tag | ZAD-013 |
 | zmiana rdzenia | tylko PR do pakietu z wycinkiem `CHANGELOG.md` między wersjami i wynikiem z dev; scala PM | ZAD-013 |
 | kolejność | dev → test → prod; na prod tylko wersja, która przeszła test | ZAD-014 |
 | próba | dev na wydaniu N → N+1 → wycofanie do N, protokół | ZAD-012 |
@@ -174,8 +180,10 @@ mówi „zawsze najnowszy `main` (…) tak jak powłoki”; po tym planie dotycz
 
 ## 11. Ryzyka i otwarte sprawy
 
-- **Zgoda FEBO na PR 2.** Zmienia skrypty i automat, z których FEBO wdraża test i prod. Bez niego tag rdzenia
-  dalej oznacza całe wdrożenie, a numeracja się miesza. Decyzja po stronie intranet2.0.
-- **Pierwsze wydanie `v1.0.0`:** po scaleniu PR 1, na ówczesnym `main`. Do tego czasu dev Canexpol zostaje na obecnym commicie.
+- **Pierwsze wydanie `v1.0.0`:** PR #315 jest scalony, więc wydanie można przygotować już teraz (przebieg z sekcji 7,
+  jedno zdanie „Pierwsze wydanie: stan rdzenia na <data>”). Do tego czasu dev Canexpol zostaje na obecnym commicie,
+  a ZAD-013 nie ma czego wpisać do `rdzen.wersja`.
+- **Kontrola w CI:** sekcji „Wpływ na wdrożenia” i pliku w `changelog/` nikt automatycznie nie sprawdza. Brakujące
+  pozycje wyłapie dopiero rozmowa wydania (krok 3). Kontrolę w CI można dodać osobnym PR, gdy proces się ułoży.
 - **Pilnowanie limitu 2 tygodni:** dziś ręcznie (PM). Gdy wydania zaczną się spóźniać, warto dodać kontrolę
   daty ostatniego tagu w porannym przeglądzie projektu.
