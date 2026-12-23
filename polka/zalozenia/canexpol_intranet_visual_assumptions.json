@@ -1,4 +1,5 @@
 {
+  "$status": "NIEAKTUALNE od 17.12.2026: paleta z granatem #16294A i pomarańczem #E37A2C nie obowiązuje. Wygląd Intranetu Canexpol i lokatorów ustalają wytyczne ZAD-037: intranetwdrozeniecanexpol:zalozenia/wytyczne-wygladu-canexpol.md.",
   "analysis_summary": {
     "website_character": "canexpol.waw.pl is a WordPress-built, bilingual (PL/EN) B2B manufacturing site for a contract cosmetics producer. It is credibility-first rather than emotion-first: hero copy leads with compliance ('zgodnie z wymogami UE'), certification badges (GMP, ISO) appear on nearly every screen, and trust is built through stat blocks (600 brands, 40 years, 30 countries), retailer logo walls (Jerónimo Martins, REWE, Hebe, BIPA, DOZ), a numbered end-to-end process (01-05, 'Od briefu do dostawy'), named team members with photos and quotes, and a Google review score (4.8/5). The layout is modular and card-driven (product categories, process steps, testimonials, case studies, FAQ accordion) rather than freeform storytelling. Navigation is grouped by visitor intent ('who we are', 'what we offer', 'more') inside a right-side slide-out panel, plus a persistent top bar with EN/PL toggle. The tone is plain, operational, low-hype Polish business register.",
     "brand_translation_for_intranet": "The public site's real strength for internal reuse is not its marketing devices (hero video, lead-gen PDF gate, logo carousel) but its underlying discipline: numbered sequential steps, certification/compliance badges as trust signals, stat/metric cards, grouped intent-based navigation, and accordion-based FAQ disclosure. These map almost directly onto intranet needs: numbered steps -> workflow/approval stages; certification badges -> compliance/status chips; stat cards -> KPI dashboard cards; grouped navigation -> role- or department-based intranet menu; FAQ accordion -> knowledge base / SOP disclosure pattern. The internal system should keep the calm, low-decoration, credibility-first visual logic but strip all persuasion mechanics (large hero imagery, testimonial carousels, gated downloads, scheduling CTAs).",
@@ -129,7 +130,14 @@
   },
   "typography": {
     "base_family": "Recommended inference: a modern grotesque/geometric sans-serif consistent with the site's clean, evenly-spaced heading style (comparable to Inter, Sora, or Poppins) — exact webfont could not be confirmed from rendered markup alone; verify against theme CSS before final implementation.",
-    "fallbacks": ["-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+    "fallbacks": [
+      "-apple-system",
+      "Segoe UI",
+      "Roboto",
+      "Helvetica Neue",
+      "Arial",
+      "sans-serif"
+    ],
     "scale": [
       {
         "token": "display",
@@ -217,27 +225,99 @@
       "columns": "12-column responsive grid",
       "max_content_width": "1440px for portal/dashboard landing pages; 1600-1920px for data-dense screens (tables, batch records, reporting) where the marketing site's narrower content column would be too restrictive",
       "breakpoints": [
-        { "name": "mobile", "min_width": "0px", "layout_behaviour": "Single column, stacked cards, collapsible grouped navigation (mirrors the site's slide-out mobile menu with 'who we are / what we offer / more' groups)" },
-        { "name": "tablet", "min_width": "768px", "layout_behaviour": "2-column card grids, sidebar collapses to icon rail" },
-        { "name": "desktop", "min_width": "1200px", "layout_behaviour": "Persistent sidebar + 3-4 column card grids, full data tables visible without horizontal scroll" },
-        { "name": "wide", "min_width": "1600px", "layout_behaviour": "Dashboards may add a secondary right-hand panel (activity feed, notifications) without cramping primary content" }
+        {
+          "name": "mobile",
+          "min_width": "0px",
+          "layout_behaviour": "Single column, stacked cards, collapsible grouped navigation (mirrors the site's slide-out mobile menu with 'who we are / what we offer / more' groups)"
+        },
+        {
+          "name": "tablet",
+          "min_width": "768px",
+          "layout_behaviour": "2-column card grids, sidebar collapses to icon rail"
+        },
+        {
+          "name": "desktop",
+          "min_width": "1200px",
+          "layout_behaviour": "Persistent sidebar + 3-4 column card grids, full data tables visible without horizontal scroll"
+        },
+        {
+          "name": "wide",
+          "min_width": "1600px",
+          "layout_behaviour": "Dashboards may add a secondary right-hand panel (activity feed, notifications) without cramping primary content"
+        }
       ]
     },
     "spacing_scale": [
-      { "token": "space-1", "value": "4px", "usage": "Icon-to-label gap, tight inline spacing" },
-      { "token": "space-2", "value": "8px", "usage": "Form field internal padding, chip padding" },
-      { "token": "space-3", "value": "12px", "usage": "Compact list-item spacing" },
-      { "token": "space-4", "value": "16px", "usage": "Default card padding, form field vertical rhythm" },
-      { "token": "space-6", "value": "24px", "usage": "Gap between cards in a grid" },
-      { "token": "space-8", "value": "32px", "usage": "Section-to-section vertical spacing" },
-      { "token": "space-12", "value": "48px", "usage": "Major module separation on dashboard/landing pages; the site's own rhythm uses generous section spacing (e.g. between 'Liczby i fakty' and 'Przykłady realizacji'), and intranet pages should compress this by roughly 30-40% to prioritize information density over breathing room, since internal users prioritize speed over persuasion." }
+      {
+        "token": "space-1",
+        "value": "4px",
+        "usage": "Icon-to-label gap, tight inline spacing"
+      },
+      {
+        "token": "space-2",
+        "value": "8px",
+        "usage": "Form field internal padding, chip padding"
+      },
+      {
+        "token": "space-3",
+        "value": "12px",
+        "usage": "Compact list-item spacing"
+      },
+      {
+        "token": "space-4",
+        "value": "16px",
+        "usage": "Default card padding, form field vertical rhythm"
+      },
+      {
+        "token": "space-6",
+        "value": "24px",
+        "usage": "Gap between cards in a grid"
+      },
+      {
+        "token": "space-8",
+        "value": "32px",
+        "usage": "Section-to-section vertical spacing"
+      },
+      {
+        "token": "space-12",
+        "value": "48px",
+        "usage": "Major module separation on dashboard/landing pages; the site's own rhythm uses generous section spacing (e.g. between 'Liczby i fakty' and 'Przykłady realizacji'), and intranet pages should compress this by roughly 30-40% to prioritize information density over breathing room, since internal users prioritize speed over persuasion."
+      }
     ],
     "cards_and_blocks": {
       "card_styles": [
-        { "type": "KPI/stat card", "background": "Surface White", "border": "1px solid Border Gray", "shadow": "none", "corner_radius": "8px", "usage": "Direct adaptation of homepage stat blocks (600 marek, 40 lat, 500 t) for dashboard metrics." },
-        { "type": "process/workflow step card", "background": "Surface White", "border": "1px solid Border Gray", "shadow": "none", "corner_radius": "8px", "usage": "Adaptation of the numbered 01-05 'Od briefu do dostawy' pattern for approval/production workflow stages." },
-        { "type": "content/knowledge card", "background": "Surface White", "border": "1px solid Border Gray", "shadow": "0 1px 2px rgba(0,0,0,0.04)", "corner_radius": "10px", "usage": "Adaptation of product-category and blog-post cards for SOP/knowledge-base entries." },
-        { "type": "alert/status card", "background": "Tinted neutral (5-8% semantic color over white)", "border": "1px solid semantic color at 40% opacity", "shadow": "none", "corner_radius": "8px", "usage": "New pattern (recommended inference) reusing the certification-badge visual logic for compliance/status notices." }
+        {
+          "type": "KPI/stat card",
+          "background": "Surface White",
+          "border": "1px solid Border Gray",
+          "shadow": "none",
+          "corner_radius": "8px",
+          "usage": "Direct adaptation of homepage stat blocks (600 marek, 40 lat, 500 t) for dashboard metrics."
+        },
+        {
+          "type": "process/workflow step card",
+          "background": "Surface White",
+          "border": "1px solid Border Gray",
+          "shadow": "none",
+          "corner_radius": "8px",
+          "usage": "Adaptation of the numbered 01-05 'Od briefu do dostawy' pattern for approval/production workflow stages."
+        },
+        {
+          "type": "content/knowledge card",
+          "background": "Surface White",
+          "border": "1px solid Border Gray",
+          "shadow": "0 1px 2px rgba(0,0,0,0.04)",
+          "corner_radius": "10px",
+          "usage": "Adaptation of product-category and blog-post cards for SOP/knowledge-base entries."
+        },
+        {
+          "type": "alert/status card",
+          "background": "Tinted neutral (5-8% semantic color over white)",
+          "border": "1px solid semantic color at 40% opacity",
+          "shadow": "none",
+          "corner_radius": "8px",
+          "usage": "New pattern (recommended inference) reusing the certification-badge visual logic for compliance/status notices."
+        }
       ],
       "numbered_steps": {
         "description": "The public site's clearest transferable structural device: sequential two-digit numbers (01, 02, 03...) paired with a short bold title and one sentence of explanation, used for the end-to-end production process.",
@@ -287,9 +367,27 @@
   "components": {
     "buttons": {
       "variants": [
-        { "name": "Primary (Orange filled)", "default_state": "Orange background (#E37A2C), white text, trailing arrow icon, 8px corner radius", "hover_state": "Slightly darkened orange (~10% darker), arrow shifts right 2px", "disabled_state": "40% opacity, no hover motion", "usage": "Single primary action per screen — 'Submit', 'Approve', 'Start workflow' — mirrors the site's one CTA per page discipline" },
-        { "name": "Secondary (Navy outline)", "default_state": "Transparent background, 1.5px Navy border, Navy text", "hover_state": "Light navy-tinted background fill (8% opacity)", "disabled_state": "40% opacity border and text", "usage": "Secondary actions — 'Cancel', 'Save draft', 'View details'" },
-        { "name": "Ghost/text link", "default_state": "No background, Navy or Orange text, trailing chevron/arrow", "hover_state": "Underline appears", "disabled_state": "Muted Gray text, no underline on hover", "usage": "Inline navigation and 'Read more'-style links, mirroring the site's 'Read more' and 'Przeczytaj' link pattern" }
+        {
+          "name": "Primary (Orange filled)",
+          "default_state": "Orange background (#E37A2C), white text, trailing arrow icon, 8px corner radius",
+          "hover_state": "Slightly darkened orange (~10% darker), arrow shifts right 2px",
+          "disabled_state": "40% opacity, no hover motion",
+          "usage": "Single primary action per screen — 'Submit', 'Approve', 'Start workflow' — mirrors the site's one CTA per page discipline"
+        },
+        {
+          "name": "Secondary (Navy outline)",
+          "default_state": "Transparent background, 1.5px Navy border, Navy text",
+          "hover_state": "Light navy-tinted background fill (8% opacity)",
+          "disabled_state": "40% opacity border and text",
+          "usage": "Secondary actions — 'Cancel', 'Save draft', 'View details'"
+        },
+        {
+          "name": "Ghost/text link",
+          "default_state": "No background, Navy or Orange text, trailing chevron/arrow",
+          "hover_state": "Underline appears",
+          "disabled_state": "Muted Gray text, no underline on hover",
+          "usage": "Inline navigation and 'Read more'-style links, mirroring the site's 'Read more' and 'Przeczytaj' link pattern"
+        }
       ],
       "general_rules": [
         "Never place two Primary buttons in the same view — reproduces the source site's strict one-CTA-per-page discipline",
@@ -298,10 +396,30 @@
     },
     "forms": {
       "fields": [
-        { "type": "text input", "label_behaviour": "Static label above field (not floating), matching the site's simple, unambiguous single visible label pattern (e.g. 'Enter your email')", "error_state": "Danger-colored 1.5px border, error icon, short inline message below field", "helper_text": "Muted Gray caption below field, used sparingly" },
-        { "type": "select/dropdown", "label_behaviour": "Static label above field", "error_state": "Danger-colored border with inline message", "helper_text": "Used when options need brief clarification (e.g. batch status categories)" },
-        { "type": "file upload", "label_behaviour": "Static label + drag-and-drop zone with icon", "error_state": "Danger border with file-type/size error message", "helper_text": "Always state accepted formats and max size explicitly (relevant for documentation/QC attachments)" },
-        { "type": "checkbox/consent", "label_behaviour": "Inline label to the right of the control", "error_state": "Danger-colored label text if a required checkbox is unchecked on submit", "helper_text": "Used for approval/acknowledgement confirmations" }
+        {
+          "type": "text input",
+          "label_behaviour": "Static label above field (not floating), matching the site's simple, unambiguous single visible label pattern (e.g. 'Enter your email')",
+          "error_state": "Danger-colored 1.5px border, error icon, short inline message below field",
+          "helper_text": "Muted Gray caption below field, used sparingly"
+        },
+        {
+          "type": "select/dropdown",
+          "label_behaviour": "Static label above field",
+          "error_state": "Danger-colored border with inline message",
+          "helper_text": "Used when options need brief clarification (e.g. batch status categories)"
+        },
+        {
+          "type": "file upload",
+          "label_behaviour": "Static label + drag-and-drop zone with icon",
+          "error_state": "Danger border with file-type/size error message",
+          "helper_text": "Always state accepted formats and max size explicitly (relevant for documentation/QC attachments)"
+        },
+        {
+          "type": "checkbox/consent",
+          "label_behaviour": "Inline label to the right of the control",
+          "error_state": "Danger-colored label text if a required checkbox is unchecked on submit",
+          "helper_text": "Used for approval/acknowledgement confirmations"
+        }
       ],
       "validation_feedback": [
         "Validate inline, on blur, rather than only on submit — reduces friction in data-heavy operational forms (batch records, product briefs)",
@@ -320,11 +438,36 @@
     },
     "status_and_alerts": {
       "patterns": [
-        { "type": "Compliance/Certified status chip", "color": "Compliance Blue-Gray on tinted background", "icon_usage": "Small checkmark or badge icon, direct analog to GMP/ISO marks", "tone_of_message": "Neutral, factual — states a certified/compliant condition" },
-        { "type": "Success/Approved banner", "color": "Success green", "icon_usage": "Checkmark", "tone_of_message": "Brief confirmation, e.g. 'Partia zatwierdzona.'" },
-        { "type": "Warning/Pending banner", "color": "Warning amber", "icon_usage": "Exclamation triangle", "tone_of_message": "States what is pending and who owns the next action" },
-        { "type": "Danger/Non-conformance banner", "color": "Danger red", "icon_usage": "Alert/stop icon", "tone_of_message": "Direct, unambiguous, states the issue and required action without alarmist language, matching the source site's calm, low-drama tone even for negative states" },
-        { "type": "Info banner", "color": "Info blue", "icon_usage": "Info circle", "tone_of_message": "Neutral system notice" }
+        {
+          "type": "Compliance/Certified status chip",
+          "color": "Compliance Blue-Gray on tinted background",
+          "icon_usage": "Small checkmark or badge icon, direct analog to GMP/ISO marks",
+          "tone_of_message": "Neutral, factual — states a certified/compliant condition"
+        },
+        {
+          "type": "Success/Approved banner",
+          "color": "Success green",
+          "icon_usage": "Checkmark",
+          "tone_of_message": "Brief confirmation, e.g. 'Partia zatwierdzona.'"
+        },
+        {
+          "type": "Warning/Pending banner",
+          "color": "Warning amber",
+          "icon_usage": "Exclamation triangle",
+          "tone_of_message": "States what is pending and who owns the next action"
+        },
+        {
+          "type": "Danger/Non-conformance banner",
+          "color": "Danger red",
+          "icon_usage": "Alert/stop icon",
+          "tone_of_message": "Direct, unambiguous, states the issue and required action without alarmist language, matching the source site's calm, low-drama tone even for negative states"
+        },
+        {
+          "type": "Info banner",
+          "color": "Info blue",
+          "icon_usage": "Info circle",
+          "tone_of_message": "Neutral system notice"
+        }
       ]
     },
     "checklists_and_go_no_go": {
@@ -344,13 +487,27 @@
       "Keep button and link labels as verbs or short verb phrases, not nouns (e.g. 'Zatwierdź recepturę', not 'Zatwierdzenie')"
     ],
     "voice_and_tone_examples": [
-      { "situation": "Confirming a completed action", "good_example": "Partia nr 2026-114 została zwolniona do dystrybucji.", "bad_example": "Świetnie! Twoja partia jest już gotowa do wysyłki! 🎉" },
-      { "situation": "Reporting an error", "good_example": "Nie można zapisać formularza: pole 'Data ważności' jest wymagane.", "bad_example": "Ups, coś poszło nie tak." },
-      { "situation": "Prompting a pending approval", "good_example": "Receptura oczekuje na akceptację Kierownika Laboratorium od 2 dni.", "bad_example": "Nie zwlekaj — zatwierdź recepturę już teraz!" }
+      {
+        "situation": "Confirming a completed action",
+        "good_example": "Partia nr 2026-114 została zwolniona do dystrybucji.",
+        "bad_example": "Świetnie! Twoja partia jest już gotowa do wysyłki! 🎉"
+      },
+      {
+        "situation": "Reporting an error",
+        "good_example": "Nie można zapisać formularza: pole 'Data ważności' jest wymagane.",
+        "bad_example": "Ups, coś poszło nie tak."
+      },
+      {
+        "situation": "Prompting a pending approval",
+        "good_example": "Receptura oczekuje na akceptację Kierownika Laboratorium od 2 dni.",
+        "bad_example": "Nie zwlekaj — zatwierdź recepturę już teraz!"
+      }
     ],
     "localization": {
       "primary_language": "Polish (pl-PL)",
-      "secondary_languages": ["English (en)"],
+      "secondary_languages": [
+        "English (en)"
+      ],
       "rules": [
         "Maintain structurally parallel PL/EN content, mirroring the site's mirrored page pairs, rather than partial or inconsistent translation",
         "Do not machine-translate regulatory/compliance terminology without review, since GMP/ISO/quality terms carry legal precision",
